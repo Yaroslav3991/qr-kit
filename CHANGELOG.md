@@ -7,6 +7,11 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ---
 
+## [3.0.3](https://github.com/Yaroslav3991/qr-kit/releases/tag/v3.0.3) — 2026-12-28
+
+- Publish from the project root with the default npm command. The README, library code, type declarations and dependencies match 3.0.2.
+- Update the version shown in the offline playground and API guides.
+
 ## [3.0.2](https://github.com/Yaroslav3991/qr-kit/releases/tag/v3.0.2) — 2026-12-28
 
 - Restore the centered README header, illustrated sections and dividers from 2.2.4. Keep the 3.x quick start, sample logo, browser demo, framework examples and reference for coding assistants.

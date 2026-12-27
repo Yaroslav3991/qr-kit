@@ -1,4 +1,4 @@
-# qr-kit 3.0.2
+# qr-kit 3.0.3
 
 > Integration recipes, framework examples and public TypeScript declarations. See the [short index](https://yaroslav3991.github.io/qr-kit/llms.txt) for individual resources.
 
