@@ -1,6 +1,6 @@
 {
   "name": "qr-kit",
-  "version": "3.0.1",
+  "version": "3.0.2",
   "description": "QR codes for JavaScript and React with a dependency-free core. Fit logos and verify SVG, PNG, JPEG and PDF exports with your decoder.",
   "type": "module",
   "main": "index.js",
