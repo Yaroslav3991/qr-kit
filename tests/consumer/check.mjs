@@ -65,6 +65,14 @@ npm(['install', '--prefix', 'react-app', '--omit=peer', './' + pack.filename]);
 assert(existsSync(join(cwd, 'react-app/node_modules/qr-kit/package.json')));
 const root = join(cwd, 'node_modules', 'qr-kit');
 const manifest = readJson(join(root, 'package.json'));
+await check('single root README matches the source after installation', () => {
+  const readmes = pack.files.filter(({ path }) => /(^|\/)readme(\.|$)/i.test(path));
+  assert.deepEqual(readmes.map(({ path }) => path), ['README.md']);
+  const source = readFileSync(resolve('README.md'));
+  assert.ok(source.length > 0);
+  assert.deepEqual(readFileSync(join(root, 'README.md')), source);
+  return { bytes: source.length };
+});
 const original = [
   'qr/qr-core',
   'utils/layout',

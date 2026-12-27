@@ -1,6 +1,6 @@
 # qr-kit
 
-> QR codes for JavaScript and React. Version 3.0.0 ships ESM and TypeScript declarations. The core has zero required runtime dependencies.
+> QR codes for JavaScript and React. Version 3.0.1 ships ESM and TypeScript declarations. The core has zero required runtime dependencies.
 
 Install with `npm install qr-kit@3`. Import `makeQr` and `makeQrSvgString` from `qr-kit/core` for server or browser SVG. The root adds Canvas and logos. Import the default React component from `qr-kit/react`. For logo fitting use `qr-kit/logo`. File downloads and optional verification live in `qr-kit/browser`.
 

@@ -7,6 +7,14 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ---
 
+## [3.0.1](https://github.com/Yaroslav3991/qr-kit/releases/tag/v3.0.1) — 2026-12-28
+
+- Link the npm package to its release commit by publishing from the tagged Git checkout.
+- Update the README with a working logo preset, framework examples and guides for AI assistants.
+- Refresh the offline playground with a built-in logo and shareable settings. QR text stays private by default, and uploaded artwork stays local.
+
+The library code, types and dependencies are unchanged from 3.0.0.
+
 ## [3.0.0](https://github.com/Yaroslav3991/qr-kit/releases/tag/v3.0.0) — 2026-12-28
 
 ### Breaking changes

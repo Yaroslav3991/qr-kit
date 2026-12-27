@@ -34,3 +34,7 @@ Regenerate golden matrices only after independent checks. Set the environment va
 ## Useful reports
 
 Camera and print results are particularly helpful. Provide synthetic data, phone model, scanning software, printed dimensions, lighting and distance. Replace private URLs and company logos with public reproductions.
+
+## Releases
+
+Maintainers can follow the [publishing and verification steps](docs/publishing.md) to link npm releases to their Git commits.

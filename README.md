@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="https://yaroslav3991.github.io/qr-kit/"><strong>Open the playground</strong></a> &nbsp;·&nbsp;
-  <a href="https://github.com/Yaroslav3991/qr-kit/releases/download/v3.0.0/qr-kit-3.0.0-playground.html">Offline v3.0.0</a> &nbsp;·&nbsp;
+  <a href="https://github.com/Yaroslav3991/qr-kit/releases/download/v3.0.1/qr-kit-3.0.1-playground.html">Offline v3.0.1</a> &nbsp;·&nbsp;
   <a href="https://github.com/Yaroslav3991/qr-kit/blob/main/MIGRATION.md">Upgrade from 2.x</a> &nbsp;·&nbsp;
   <a href="https://github.com/Yaroslav3991/qr-kit/blob/main/docs/scan-tests.md">Scan tests</a>
 </p>
@@ -69,7 +69,7 @@ The component forwards a ref to its SVG. React retries at L by default when an M
   </picture>
 </a>
 
-Select **Try a sample logo** to fit a built-in design. Use **Compare** to see styles side by side. **Share** creates a design link. QR text is opt-in and the link is readable by its recipients. Uploaded images, Link Builder drafts and PDF labels stay out of the link. **Link Builder** keeps URLs within your byte budget. **PDF layout** positions the code on a sheet. For the original 3.0.0 release without the newer sharing controls, download the [offline HTML](https://github.com/Yaroslav3991/qr-kit/releases/download/v3.0.0/qr-kit-3.0.0-playground.html) and open it in your browser.
+Select **Try a sample logo** to fit a built-in design. Use **Compare** to see styles side by side. **Share** creates a design link. QR text is opt-in and the link is readable by its recipients. Uploaded images, Link Builder drafts and PDF labels stay out of the link. **Link Builder** keeps URLs within your byte budget. **PDF layout** positions the code on a sheet. To use the same controls offline, download the [offline HTML](https://github.com/Yaroslav3991/qr-kit/releases/download/v3.0.1/qr-kit-3.0.1-playground.html) and open it in your browser.
 
 In the [release tests](https://github.com/Yaroslav3991/qr-kit/blob/main/docs/release-3.0.md), OpenCV read **64 of 64 exported files** across four browsers, four error correction levels and four formats. Check a printed sample with your target devices before a production run.
 
