@@ -1,14 +1,3 @@
-# Update badges before publishing
+# README badges
 
-Replace in README.md:
-
-```markdown
-[![npm version](https://img.shields.io/npm/v/@your-org/qr-code?color=success)](...)
-```
-
-With actual npm package name after publishing.
-
-For bundle size badge, publish first, then visit:
-https://bundlephobia.com/package/@your-org/qr-code
-
-Copy the badge markdown.
+The [package version](https://www.npmjs.com/package/qr-kit) follows the npm latest tag. The [CI badge](https://github.com/Yaroslav3991/qr-kit/actions/workflows/ci.yml) reports the main branch. The license links to [MIT](../LICENSE).

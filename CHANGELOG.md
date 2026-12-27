@@ -7,6 +7,26 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ---
 
+## [3.0.0](https://github.com/Yaroslav3991/qr-kit/releases/tag/v3.0.0) — 2026-12-28
+
+### Breaking changes
+
+- Move the component and hooks to qr-kit/react. The default root import has been removed. See [migration notes](MIGRATION.md).
+- Apply a four-module default quiet zone, validate geometry, and score masks after writing version and format bits. Existing SVG snapshots may change.
+- Preserve URL queries and fragments and return an explicit overflow error when a link cannot fit. Validate the encoder options and use UTF-8 replacement for malformed surrogate sequences.
+- Include logo padding in the coverage limit. Reject invalid PDF coordinates and respect custom sheet dimensions.
+
+### Added
+
+- Support Q and H for versions 1–12 across the encoder, components, worker, byte counters, logo bounds and declarations.
+- Add verifyQrExport and opt-in verification for browser downloads. The playground checks every encoded file, including PDF via an embedded PDF.js renderer.
+- Reject invalid module access, invalid poster geometry and lost PDF images. Protect SVG labels from illegal XML code points. Support TypeScript consumers without DOM declarations.
+- Exercise Chrome, Edge, Firefox and WebKit locally and cross-check saved files with OpenCV.
+- Publish core, browser, React and logo entry points with per-entry TypeScript declarations. Preserve 2.x public subpaths.
+- Add qrCapacity, fitQrLogo, QrLogoFitError, custom error rendering, React fallback control, rounded data modules with independently colored function modules and validated PDF layout.
+- Ship an offline playground with light and dark themes, scan checks, style comparison, JS and React samples, Link Builder and print preview.
+- Test decoder interoperability, the installed tarball, React SSR, real workers and downloads.
+
 ## [2.2.4] - 2026-02-21
 
 ### Fixed

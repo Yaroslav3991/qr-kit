@@ -1,0 +1,121 @@
+<form id="linkPanel" class="tool" aria-labelledby="linkToggle" hidden>
+  <div class="fields">
+    <label
+      >Base URL<input id="baseUrl" type="url" value="https://example.org/join" required
+    /></label>
+    <label
+      >Payload · JSON object<textarea id="payload" spellcheck="false" rows="3">
+{"id":42,"message":"Welcome to qr-kit"}</textarea>
+    </label>
+    <small>Base64 is readable. Keep sensitive information out of the link.</small>
+  </div>
+  <div class="fields">
+    <div class="columns">
+      <label>Parameter<input id="paramName" value="data" required /></label>
+      <label>Budget · bytes<input id="budget" type="number" min="1" value="134" required /></label>
+      <label
+        >Overflow<select id="strategy">
+          <option value="trim">Shorten field</option>
+          <option value="drop">Drop field</option>
+          <option value="error">Show error</option>
+        </select></label
+      >
+      <label>Field to change<input id="trimKey" value="message" /></label>
+    </div>
+    <label class="check"
+      ><input type="checkbox" id="removeProtocol" />Omit protocol from QR link</label
+    >
+  </div>
+  <div class="fields">
+    <div>
+      <div class="pair"><strong>Full URL</strong><span class="hint" id="fullBytes"></span></div>
+      <output id="fullUrl"></output>
+    </div>
+    <div>
+      <div class="pair"><strong>QR URL</strong><span class="hint" id="qrBytes"></span></div>
+      <output id="qrUrl"></output>
+    </div>
+    <small role="status" id="linkStatus"></small>
+    <div class="toolActions">
+      <button type="button" id="copyLink">Copy full URL</button
+      ><button id="useLink" class="primary">Use in QR</button>
+    </div>
+  </div>
+</form>
+<form id="pdfPanel" class="tool" aria-labelledby="pdfToggle" hidden>
+  <div class="fields">
+    <label
+      >Paper size<select id="preset">
+        <option>A4</option>
+        <option>A5</option>
+        <option>Letter</option>
+        <option>Custom</option>
+      </select></label
+    >
+    <div class="columns">
+      <label
+        >Width · pt<input
+          type="number"
+          id="pageW"
+          min="1"
+          max="14400"
+          step="any"
+          value="595.276"
+          required
+      /></label>
+      <label
+        >Height · pt<input
+          type="number"
+          id="pageH"
+          min="1"
+          max="14400"
+          step="any"
+          value="841.89"
+          required
+      /></label>
+    </div>
+    <div class="columns">
+      <label
+        >QR size · pt<input
+          type="number"
+          id="pdfSize"
+          min="1"
+          step="any"
+          value="220"
+          required /></label
+      ><button type="button" id="centerQr">Center on page</button>
+    </div>
+  </div>
+  <div class="fields">
+    <div class="columns">
+      <label
+        >X from left · pt<input type="number" id="pdfX" min="0" step="any" value="187.638" required
+      /></label>
+      <label
+        >Y from bottom · pt<input
+          type="number"
+          id="pdfY"
+          min="0"
+          step="any"
+          value="310.945"
+          required
+      /></label>
+    </div>
+    <label>Title<input id="pdfTitle" value="Scan to open" maxlength="140" /></label>
+    <label>Organization<input id="pdfOrg" value="" placeholder="Optional" maxlength="140" /></label>
+  </div>
+  <div class="print">
+    <div class="sheet">
+      <svg
+        id="pdfPreview"
+        role="img"
+        aria-label="PDF page preview"
+        xmlns="http://www.w3.org/2000/svg"
+      ></svg>
+    </div>
+    <div class="fields">
+      <strong>Print preview</strong><small role="status" id="pdfStatus"></small
+      ><button id="savePdf" class="primary" disabled>Download PDF</button>
+    </div>
+  </div>
+</form>

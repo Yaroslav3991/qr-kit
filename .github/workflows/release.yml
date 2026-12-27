@@ -1,0 +1,39 @@
+name: GitHub release
+
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Package the tagged sources
+        run: |
+          version=$(node -p "require('./package.json').version")
+          test "$GITHUB_REF_NAME" = "v$version"
+          test -s "docs/releases/$GITHUB_REF_NAME.md"
+          mkdir dist
+          npm pack --ignore-scripts --pack-destination dist
+          cp playground/index.html "dist/qr-kit-$version-playground.html"
+          cd dist
+          sha256sum *.tgz *.html > SHA256SUMS
+      - name: Publish notes and downloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          notes="docs/releases/$GITHUB_REF_NAME.md"
+          tail -n +3 "$notes" > dist/notes.md
+          gh release create "$GITHUB_REF_NAME" --verify-tag \
+            --title "$(head -n 1 "$notes")" \
+            --notes-file dist/notes.md \
+            dist/*.tgz dist/*.html dist/SHA256SUMS

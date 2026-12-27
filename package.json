@@ -1,45 +1,111 @@
 {
   "name": "qr-kit",
-  "version": "2.2.4",
-  "description": "Complete QR code toolkit. Zero dependencies. Logo overlay, PDF export, link optimizer. 5.4 kB core.",
+  "version": "3.0.0",
+  "description": "QR codes for JavaScript and React with a dependency-free core. Fit logos and verify SVG, PNG, JPEG and PDF exports with your decoder.",
   "type": "module",
   "main": "index.js",
   "module": "index.js",
   "types": "types/index.d.ts",
   "exports": {
-    ".": "./index.js",
-    "./qr/qr-core": "./qr/qr-core.js",
-    "./utils/layout": "./utils/layout.js",
-    "./utils/url": "./utils/url.js",
-    "./utils/link": "./utils/link.js",
-    "./utils/logo": "./utils/logo.js",
-    "./renderers/svg": "./renderers/svg.js",
-    "./renderers/canvas": "./renderers/canvas.js",
-    "./utils/raster": "./utils/raster.js",
-    "./utils/jpegQr": "./utils/jpegQr.js",
-    "./utils/poster": "./utils/poster.js",
-    "./utils/pdf": "./utils/pdf.js",
-    "./worker/qr.worker": "./worker/qr.worker.js"
+    ".": {
+      "types": "./types/index.d.ts",
+      "default": "./index.js"
+    },
+    "./qr/qr-core": {
+      "types": "./types/qr-core.d.ts",
+      "default": "./src/core/encoder.js"
+    },
+    "./utils/layout": {
+      "types": "./types/layout.d.ts",
+      "default": "./src/core/layout.js"
+    },
+    "./utils/url": {
+      "types": "./types/url.d.ts",
+      "default": "./src/links/url.js"
+    },
+    "./utils/link": {
+      "types": "./types/link.d.ts",
+      "default": "./src/links/link.js"
+    },
+    "./utils/logo": {
+      "types": "./types/logo.d.ts",
+      "default": "./src/renderers/logo.js"
+    },
+    "./renderers/svg": {
+      "types": "./types/svg.d.ts",
+      "default": "./src/renderers/svg.js"
+    },
+    "./renderers/canvas": {
+      "types": "./types/canvas.d.ts",
+      "default": "./src/renderers/canvas.js"
+    },
+    "./utils/raster": {
+      "types": "./types/raster.d.ts",
+      "default": "./src/browser/raster.js"
+    },
+    "./utils/jpegQr": {
+      "types": "./types/jpegQr.d.ts",
+      "default": "./src/browser/jpegQr.js"
+    },
+    "./utils/poster": {
+      "types": "./types/poster.d.ts",
+      "default": "./src/browser/poster.js"
+    },
+    "./utils/pdf": {
+      "types": "./types/pdf.d.ts",
+      "default": "./src/browser/pdf.js"
+    },
+    "./worker/qr.worker": {
+      "types": "./types/worker.d.ts",
+      "default": "./src/worker/qr.worker.js"
+    },
+    "./core": {
+      "types": "./types/core.d.ts",
+      "default": "./src/core/index.js"
+    },
+    "./react": {
+      "types": "./types/react.d.ts",
+      "default": "./src/react/index.js"
+    },
+    "./browser": {
+      "types": "./types/browser.d.ts",
+      "default": "./src/browser/index.js"
+    },
+    "./logo": {
+      "types": "./types/logo.d.ts",
+      "default": "./src/renderers/logo.js"
+    }
   },
   "scripts": {
-    "test": "node tests/run.js",
-    "test:watch": "node --watch tests/run.js",
-    "size": "node scripts/size.js"
+    "test": "node tests/unit/run.js && node --test tests/unit/v3.spec.js",
+    "test:watch": "node --test --watch tests/unit/run.js tests/unit/v3.spec.js",
+    "test:interop": "node tests/interop/verify.mjs && node tests/interop/logos.mjs",
+    "test:consumer": "node tests/consumer/check.mjs",
+    "test:browser": "playwright test",
+    "build": "node scripts/build.mjs",
+    "size": "node scripts/size.js",
+    "check": "npm test && npm run test:interop && npm run test:consumer && npm run build && npm run test:browser",
+    "test:files": "python tests/interop/files.py"
   },
-  "sideEffects": false,
+  "sideEffects": [
+    "./src/worker/qr.worker.js"
+  ],
   "keywords": [
+    "qr-kit",
     "qr",
     "qrcode",
     "qr-code",
-    "generator",
-    "zero-dependencies",
-    "logo",
-    "pdf",
+    "qr-code-generator",
+    "react-qr-code",
+    "qr-code-logo",
     "svg",
+    "canvas",
+    "pdf",
     "react",
     "typescript",
     "browser",
-    "nodejs"
+    "nodejs",
+    "zero-dependencies"
   ],
   "peerDependencies": {
     "react": ">=17"
@@ -51,21 +117,35 @@
   },
   "files": [
     "index.js",
-    "qr/",
-    "components/",
-    "renderers/",
-    "utils/",
-    "worker/",
+    "src/",
     "types/",
-    "CHANGELOG.md"
+    "CHANGELOG.md",
+    "MIGRATION.md"
   ],
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Yaroslav3991/qr-kit.git"
+    "url": "git+https://github.com/Yaroslav3991/qr-kit.git"
   },
   "bugs": {
     "url": "https://github.com/Yaroslav3991/qr-kit/issues"
   },
-  "homepage": "https://github.com/Yaroslav3991/qr-kit#readme"
+  "homepage": "https://github.com/Yaroslav3991/qr-kit#readme",
+  "devDependencies": {
+    "@fontsource-variable/manrope": "^6.0.0",
+    "@fontsource/ibm-plex-mono": "^6.0.1",
+    "@playwright/test": "^1.66.1",
+    "@resvg/resvg-js": "2.6.2",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@zxing/library": "0.21.3",
+    "esbuild": "^0.25.12",
+    "jsqr": "1.4.0",
+    "pdfjs-dist": "5.4.624",
+    "prettier": "^3.5.0",
+    "qrcode": "1.5.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^5.9.3"
+  }
 }

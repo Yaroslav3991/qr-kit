@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>QR playground · qr-kit</title>
+<meta name="description" content="Create QR codes, fit a logo and check the exported SVG, PNG, JPEG or PDF. Copy the JavaScript or React code. Everything runs locally in your browser.">
+<meta property="og:title" content="qr-kit · QR playground">
+<meta property="og:description" content="Create QR codes, fit a logo and check the exported SVG, PNG, JPEG or PDF. Copy the JavaScript or React code. Everything runs locally in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://raw.githubusercontent.com/Yaroslav3991/qr-kit/main/docs/qr-kit-3.png">
+<meta property="og:image:alt" content="qr-kit 3.0, with a scannable code for the playground">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20fill%3D%22%23234be3%22%20fill-rule%3D%22evenodd%22%20d%3D%22M0%200H14V14H0ZM4%204V10H10V4ZM18%200H32V14H18ZM22%204V10H28V4ZM0%2018H14V32H0ZM4%2022V28H10V22ZM18%2018H23V23H18ZM27%2018H32V23H27ZM23%2023H27V27H23ZM18%2027H23V32H18ZM27%2027H32V32H27Z%22%2F%3E%3C%2Fsvg%3E">
+<style>/* styles */</style>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="mark" viewBox="0 0 32 32"><path fill="currentColor" fill-rule="evenodd" d="M0 0H14V14H0ZM4 4V10H10V4ZM18 0H32V14H18ZM22 4V10H28V4ZM0 18H14V32H0ZM4 22V28H10V22ZM18 18H23V23H18ZM27 18H32V23H27ZM23 23H27V27H23ZM18 27H23V32H18ZM27 27H32V32H27Z"/></symbol>
+ <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h1"/></symbol>
+ <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></symbol>
+ <symbol id="moon" viewBox="0 0 24 24"><path d="M20.7 14A9 9 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z"/></symbol>
+ <symbol id="export" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></symbol>
+ <symbol id="resetIcon" viewBox="0 0 24 24"><path d="M3.5 4v6h6m-6 0a8.6 8.6 0 1 1 1.7 7"/></symbol>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+ <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></symbol>
+ <symbol id="github" viewBox="0 0 24 24"><path d="M9 22v-3.4C5 20 4 17 4 17l-2-2m13 7v-3.5c0-1-.3-1.7-.9-2.2 3.3-.4 6.9-1.7 6.9-7.3 0-1.6-.6-3-1.6-4C19.6 4 20 3 19 1c-1.6.1-2.8 1-4.1 1.8a12 12 0 0 0-5.8 0C7.8 2 6.5 1 5 1 4 3 4.4 4 4.6 5 3.6 6 3 7.4 3 9c0 5.6 3.6 6.9 6.9 7.3-.6.5-.9 1.2-.9 2.3"/></symbol>
+ <symbol id="sliders" viewBox="0 0 24 24"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></symbol>
+ <symbol id="scan" viewBox="0 0 24 24"><path d="M3 8V4a1 1 0 0 1 1-1h4m8 0h4a1 1 0 0 1 1 1v4m0 8v4a1 1 0 0 1-1 1h-4m-8 0H4a1 1 0 0 1-1-1v-4m0-4h18"/></symbol>
+ <symbol id="braces" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></symbol>
+ <symbol id="compareIcon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/></symbol>
+</svg>
+<header><div class="wrap bar">
+  <div class="word"><svg aria-hidden="true"><use href="#mark"/></svg>qr-kit <span>v@version@</span></div>
+  <nav aria-label="Project">
+    <a href="https://github.com/Yaroslav3991/qr-kit#readme" target="_blank" rel="noopener noreferrer">Docs <svg class="i"><use href="#arrow"/></svg></a>
+    <a href="https://github.com/Yaroslav3991/qr-kit" target="_blank" rel="noopener noreferrer"><svg class="i"><use href="#github"/></svg>GitHub</a>
+    <div class="switch" role="group" aria-label="Appearance">
+     <button data-theme="light" aria-label="Light theme" title="Light theme" aria-pressed="true"><svg class="i"><use href="#sun"/></svg></button>
+     <button data-theme="dark" aria-label="Dark theme" title="Dark theme" aria-pressed="false"><svg class="i"><use href="#moon"/></svg></button>
+    </div>
+  </nav>
+</div></header>
+<main class="wrap">
+ <div class="titlebar">
+   <h1>QR playground<span>.</span></h1>
+   <div class="actions"><span class="privacy"><svg class="i"><use href="#lock"/></svg>Runs locally in your browser</span>
+   <div class="tools"><button id="linkToggle" aria-controls="linkPanel" aria-expanded="false">Link Builder</button><button id="pdfToggle" aria-controls="pdfPanel" aria-expanded="false">PDF layout</button></div><button id="reset"><svg class="i"><use href="#resetIcon"/></svg>Reset</button></div>
+ </div>
+ <!-- tools -->
+ <div class="workspace">
+  <section class="controls" aria-labelledby="custom">
+    <h2 id="custom"><svg class="i"><use href="#sliders"/></svg>Customize</h2>
+    <div class="pair"><label for="value">URL or text</label><span class="hint" id="length"></span></div>
+    <textarea id="value" rows="2" spellcheck="false" placeholder="Enter a link or message" aria-describedby="length error">https://github.com/Yaroslav3991/qr-kit</textarea>
+    <p role="alert" id="error" hidden></p>
+    <fieldset><legend>Style</legend>
+      <div id="styles">
+        <button data-style="Classic"><img alt="">Classic</button>
+        <button data-style="Rounded"><img alt="">Rounded</button>
+        <button data-style="Duo" aria-pressed="true"><img alt="">Duo</button>
+        <button data-style="Logo"><img alt="">Logo</button>
+      </div>
+    </fieldset>
+    <div id="logoBox" hidden>
+      <div class="pair"><label for="upload">PNG or JPEG · up to 2 MB</label><button id="clearLogo">Default</button></div>
+      <input id="upload" type="file" accept="image/png,image/jpeg"><p role="status" id="fileError"></p>
+<label class="check"><input type="checkbox" id="dual">Also require ZXing for logo fit</label><output id="fitStatus" role="status"></output>
+    </div>
+    <div class="colors">
+      <label>Ink<span><input type="color" id="fg" value="#162140"><output for="fg"></output></span></label>
+      <label id="accentField">Accent<span><input type="color" id="accent" value="#234BE3"><output for="accent"></output></span></label>
+      <label>Paper<span><input type="color" id="bg" value="#FFFFFF"><output for="bg"></output></span></label>
+    </div>
+    <div class="two">
+      <label>Output size<select id="size"><option>128</option><option>256</option><option selected>512</option><option>768</option><option>1024</option></select></label>
+      <label>Error correction<select id="ecc"><option value="L">Low (L)</option><option value="M" selected>Medium (M)</option><option value="Q">Quartile (Q)</option><option value="H">High (H)</option></select></label>
+    </div>
+    <div class="pair"><label for="margin">Quiet zone</label><output class="hint" id="quiet" for="margin"></output></div>
+    <input type="range" id="margin" min="4" max="10" value="4">
+  </section>
+  <section class="preview" aria-labelledby="live">
+    <div class="pair"><h2 id="live"><svg class="i"><use href="#scan"/></svg>Live preview</h2>
+     <button id="compare" aria-expanded="false" aria-controls="gallery"><svg class="i"><use href="#compareIcon"/></svg>Compare</button>
+    </div>
+    <div class="paper">
+      <div class="registration"><i></i><i></i><i></i><i></i><img alt="QR preview" id="qr" hidden></div>
+      <span id="empty" hidden>Enter content to render a QR</span>
+    </div>
+    <div class="stats"><span id="meta">—</span><span id="status" role="status">Checking…</span></div>
+    <div class="export">
+      <select id="format" aria-label="File format">
+        <option>SVG</option><option>PNG</option><option>JPEG</option><option value="PDF">PDF</option>
+      </select>
+      <button id="download" class="primary" disabled><svg class="i"><use href="#export"/></svg>Download QR</button>
+    </div><output id="exportStatus" role="status" hidden></output><small id="pdfWarning" role="alert" hidden></small>
+  </section>
+  <section class="integration" aria-labelledby="integrate">
+    <h2 id="integrate"><svg class="i"><use href="#braces"/></svg>Use in your app</h2>
+    <button id="install" title="Copy install command" aria-label="Copy npm install command"><code><b>$</b> npm install qr-kit@3</code><svg class="i"><use href="#copy"/></svg></button>
+    <div class="codeBox">
+      <div class="pair">
+       <div class="langs" role="group" aria-label="Code sample">
+        <button data-lang="JavaScript" aria-pressed="true">JavaScript</button>
+        <button data-lang="React" aria-pressed="false">React</button>
+       </div>
+       <button id="copyCode" aria-label="Copy code" title="Copy code"><svg class="i"><use href="#copy"/></svg>Copy</button>
+      </div>
+      <pre tabindex="0" aria-label="Integration code"><code id="code"></code></pre>
+    </div>
+    <small id="note">Imports only the modules you use.</small>
+  </section>
+ </div>
+ <section id="gallery" hidden><div class="pair"><h2>Compare styles</h2><button id="closeGallery">Close comparison</button></div>
+ <p>Same content and size. Choose a style to use it in the editor.</p><div id="variations"></div></section>
+ <section class="tests" aria-labelledby="scanHeading">
+   <div><h2 id="scanHeading">Scan checks</h2><p>jsQR reads each simulation and compares the decoded bytes with your input.</p></div>
+   <div id="readings"><div><canvas aria-hidden="true"></canvas><span>Original<strong>—</strong></span></div>
+   <div><canvas aria-hidden="true"></canvas><span>Small · 128 px<strong>—</strong></span></div>
+   <div><canvas aria-hidden="true"></canvas><span>Blur · 1.5 px<strong>—</strong></span></div></div>
+ </section>
+ <p class="caveat">Each file is decoded again before download. Test the final print with your phone, too.</p>
+</main>
+<footer class="wrap"><a href="https://www.npmjs.com/package/qr-kit" target="_blank" rel="noopener noreferrer">qr-kit on npm <svg class="i"><use href="#arrow"/></svg></a>
+ <details><summary>Open source licenses</summary><pre><!-- notices --></pre></details>
+</footer>
+<div id="toast" role="status" hidden></div>
+<script type="application/octet-stream" id="pdfReader"><!-- pdf-reader --></script>
+<script type="application/octet-stream" id="pdfWorker"><!-- pdf-worker --></script>
+<script>/* script */</script>
+</body>
+</html>

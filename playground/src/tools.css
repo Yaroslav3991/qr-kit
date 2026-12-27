@@ -1,0 +1,204 @@
+.tools {
+  display: flex;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--code);
+  border: 1px solid var(--line);
+}
+.tools button {
+  font-size: 13px;
+  padding: 0 12px;
+  border-radius: 7px;
+  color: var(--muted);
+}
+.tools button[aria-expanded='true'] {
+  color: var(--accent);
+  background: var(--surface);
+  box-shadow: 0 1px 4px #141d2926;
+}
+.tool {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.1fr;
+  gap: clamp(20px, 3vw, 44px);
+  padding: 24px 0;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+}
+.tool > * {
+  min-width: 0;
+}
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  min-width: 0;
+}
+.tool input:not([type='checkbox']),
+.tool select {
+  width: 100%;
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 0 11px;
+  height: 39px;
+  margin-top: 6px;
+  display: block;
+}
+.tool select {
+  padding-right: 30px;
+}
+.tool input:not([type='checkbox']) {
+  font: 400 13px var(--mono);
+  cursor: text;
+}
+.tool button {
+  font-size: 13px;
+  padding: 0 12px;
+  min-height: 39px;
+}
+.tool button:not(.primary) {
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface);
+}
+.columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-items: end;
+}
+.tool output {
+  font: 12px/1.55 var(--mono);
+  display: block;
+  overflow-wrap: anywhere;
+  max-height: 76px;
+  overflow: auto;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.check {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+}
+.check input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent);
+}
+.toolActions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.toolActions button {
+  flex: auto;
+}
+.print {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 14px;
+}
+.sheet {
+  height: 230px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--code);
+  border-radius: 9px;
+  padding: 12px;
+}
+#pdfPreview {
+  display: block;
+  background: #fff;
+  max-height: 206px;
+  box-shadow: 0 2px 10px #0c173720;
+}
+#pdfStatus,
+#linkStatus {
+  overflow-wrap: anywhere;
+}
+.tool small[data-error='true'],
+#pdfWarning {
+  color: var(--err);
+}
+#logoBox .check,
+#fitStatus,
+#pdfWarning {
+  display: block;
+  margin-top: 8px;
+  font-size: 12px;
+}
+#logoBox .check {
+  display: flex;
+}
+#fitStatus {
+  font: 12px/1.4 var(--mono);
+  color: var(--muted);
+}
+#pdfWarning {
+  font-weight: 650;
+}
+@media (max-width: 1100px) {
+  .actions .privacy {
+    display: none;
+  }
+  .tool {
+    grid-template-columns: 1fr 1fr;
+  }
+  .tool > :last-child {
+    grid-column: 1/-1;
+  }
+  .print {
+    max-width: 480px;
+    width: 100%;
+    justify-self: center;
+  }
+}
+@media (max-width: 760px) {
+  .titlebar {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 16px;
+  }
+  .actions {
+    display: contents;
+  }
+  .tools {
+    grid-row: 2;
+    grid-column: 1/-1;
+  }
+  .tools button {
+    flex: 1;
+  }
+  .tool {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .tool button {
+    padding: 0 7px;
+  }
+  .print {
+    gap: 10px;
+  }
+  .sheet {
+    height: 202px;
+  }
+  #pdfPreview {
+    max-height: 178px;
+  }
+}
+
+#exportStatus {
+  font: 12px/1.45 var(--mono);
+  margin-top: 9px;
+  color: var(--muted);
+}
+#exportStatus[data-pass='true'] {
+  color: var(--ok);
+}
+#exportStatus[data-pass='false'] {
+  color: var(--err);
+}

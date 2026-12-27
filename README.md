@@ -1,324 +1,163 @@
-<div align="center">
+[![qr-kit 3.0 — QR codes for JavaScript and React. Scan or click to open the playground.](https://raw.githubusercontent.com/Yaroslav3991/qr-kit/main/docs/qr-kit-3.png)](https://yaroslav3991.github.io/qr-kit/)
 
-# 🎯 qr-kit
+<p align="center">
+  <a href="https://yaroslav3991.github.io/qr-kit/"><strong>Open the playground</strong></a> &nbsp;·&nbsp;
+  <a href="https://github.com/Yaroslav3991/qr-kit/releases/download/v3.0.0/qr-kit-3.0.0-playground.html">Download offline</a> &nbsp;·&nbsp;
+  <a href="https://github.com/Yaroslav3991/qr-kit/blob/main/MIGRATION.md">Upgrade from 2.x</a> &nbsp;·&nbsp;
+  <a href="https://github.com/Yaroslav3991/qr-kit/blob/main/docs/scan-tests.md">Scan tests</a>
+</p>
 
-**Complete QR code toolkit. Zero dependencies. 5.4 kB core.**
+# qr-kit
 
-[![npm version](https://img.shields.io/npm/v/qr-kit?color=success)](https://www.npmjs.com/package/qr-kit)
-[![bundle size](https://img.shields.io/bundlephobia/minzip/qr-kit?label=gzip&color=success)](https://bundlephobia.com/package/qr-kit)
-[![tests](https://img.shields.io/badge/tests-109%20passing-success)](tests/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/Yaroslav3991/qr-kit/blob/main/LICENSE)
+[![npm version](https://img.shields.io/npm/v/qr-kit?color=234be3)](https://www.npmjs.com/package/qr-kit)
+[![CI](https://github.com/Yaroslav3991/qr-kit/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Yaroslav3991/qr-kit/actions/workflows/ci.yml)
+[![MIT license](https://img.shields.io/badge/license-MIT-35405c)](https://github.com/Yaroslav3991/qr-kit/blob/main/LICENSE)
 
-**[🛝 Live Playground](https://yaroslav3991.github.io/qr-kit/)** · **[⚡ Quick Start](#-quick-start)** · **[🎨 Logo Overlay](#-logo-overlay--the-killer-feature)** · **[📚 API Docs](#-api-reference)**
+Generate an SVG on the server, render a QR code in React or put one on a print-ready PDF. The core has **zero runtime dependencies** and ships with TypeScript declarations. React and scan engines are optional.
 
+Try the [playground](https://yaroslav3991.github.io/qr-kit/) with your own link and logo. It finds a logo size that scans, reopens the actual export and checks its bytes against your input before downloading. Copy the JavaScript or React code to use the same design in your app. Everything runs in your browser.
 
-<img src="docs/hero-demo.gif" width="600" alt="QR code with logo overlay demo" />
+## Quick start
 
-*Generate QR codes with logos, export to PDF, optimize URLs — all in the browser, zero dependencies.*
-
-</div>
-
----
-
-## ✨ Why this library?
-
-Every QR library on npm either:
-- 📦 Pulls in 10+ dependencies
-- 🐌 Bundles 150+ kB of minified code
-- 🔨 Requires a build step (TypeScript, Babel, Webpack)
-- 🌐 Works only in Node.js OR only in browser
-
-**This library:**
-- ✅ Zero dependencies — literally `"dependencies": {}`
-- ✅ 5.4 kB gzipped core — smaller than most images on your page
-- ✅ Ships as ES modules — use directly, no build step
-- ✅ Works everywhere — Node, Deno, Cloudflare Workers, browser, Web Worker
-- ✅ Logo overlay with ECC budget enforcement
-- ✅ PDF export, poster generation, link optimization
-
----
-
-## 🚀 Quick start
-
-### Install
-
-```bash
-npm install qr-kit
+```sh
+npm install qr-kit@3
 ```
 
-### Basic QR in React (3 lines)
+You can also install the [3.0.0 tarball](https://github.com/Yaroslav3991/qr-kit/releases/download/v3.0.0/qr-kit-3.0.0.tgz) with npm. **Upgrading from 2.x?** Import the component and hooks from `qr-kit/react`. See the [migration guide](https://github.com/Yaroslav3991/qr-kit/blob/main/MIGRATION.md) for changes to spacing, masks and PDF placement.
 
-```jsx
-import QRCodeGenerator from 'qr-kit';
-
-export default () => <QRCodeGenerator value="https://example.com" />;
-```
-
-**Output:** Crisp SVG, single `<path>` element (not 500 `<rect>`), accessible, scales infinitely.
-
----
-
-## 🎨 Logo overlay — the killer feature
-
-```jsx
-import { makeQr } from 'qr-kit';
-import { buildQrWithLogoSvgAsync } from 'qr-kit/utils/logo';
-
-const model = makeQr('https://example.com', { eccLevel: 'M' });
-const svg = await buildQrWithLogoSvgAsync(model, '/logo.svg', {
-  size: 400,
-  maxCoverage: 0.06, // 6% of QR area — recommended for reliable scanning with ECC M
-});
-
-document.body.innerHTML = svg; // self-contained SVG string
-```
-
-**How it works:**
-- QR rendered in 3 layers: data → logo → finder patterns (always on top)
-- ECC M budget: 11% coverage leaves 4% safety margin
-- Zero-DOM implementation — works in Node.js, Cloudflare Workers, anywhere
-
-<div align="center">
-<img src="docs/logo-overlay-example.png" width="300" alt="QR with company logo" />
-</div>
-
----
-
-## 📦 Tiny bundle, huge features
-
-| Feature | Size (gzip) | Description |
-|---------|-------------|-------------|
-| **qr-core** | 4.7 kB | Pure QR engine — works everywhere |
-| **React component** | +1.1 kB | SVG component with `forwardRef` |
-| **Logo overlay** | +3.0 kB | Embed logos with ECC enforcement |
-| **PDF export** | +4.4 kB | Generate PDFs in browser |
-| **Link optimizer** | +2.1 kB | Fit URLs in QR byte budget |
-| **Web Worker** | +0.8 kB | Off-thread for v10-12 |
-
-**Total library:** 26.7 kB gzip  
-**Core only:** 5.4 kB gzip (qr-core + layout + url utilities)
-
-Tree-shake what you don't need. Import only what you use.
-
----
-
-## 🔥 More examples
-
-### Export to PNG/JPEG/PDF
+### JavaScript
 
 ```js
-import { downloadQrPng } from 'qr-kit/utils/raster';
-import { downloadQrJpeg } from 'qr-kit/utils/jpegQr';
-import { downloadQrPdf } from 'qr-kit/utils/pdf';
+import { makeQr, makeQrSvgString } from 'qr-kit/core'
 
-// PNG at 3× scale
-await downloadQrPng(svgRef.current, { scale: 3 });
-
-// JPEG (direct from canvas, no SVG round-trip)
-await downloadQrJpeg({ value: 'https://example.com', size: 300 });
-
-// PDF with title and metadata
-await downloadQrPdf({
-  svgEl: svgRef.current,
-  title: 'Event QR Code',
-  org: 'Your Company',
-  url: 'https://example.com',
-});
-```
-
-### Optimize URLs for QR (Link Builder)
-
-```js
-import { buildQrLink } from 'qr-kit/utils/link';
-
-const { qrUrl, fullUrl, trimmed } = buildQrLink({
-  baseUrl: 'https://example.com/app',
-  payload: { userId: 'abc123', campaign: 'summer2024promo' },
-  budget: 120, // target bytes
-  strategy: 'trim', // shorten campaign if needed
-  trimKey: 'campaign',
-  removeProtocol: true, // saves 8 bytes
-});
-
-// qrUrl: "example.com/app?d={...shortened...}"
-// fullUrl: "https://example.com/app?d={...full payload...}"
-```
-
-**Use case:** Generate short QR codes, redirect to full URLs on server.
-
-### Composite QR onto background image (Poster)
-
-```js
-import { downloadQrComposite } from 'qr-kit/utils/poster';
-
-await downloadQrComposite({
-  svgEl: qrRef.current,
-  templateSrc: '/event-poster.jpg',
-  qr: { x: 50, y: 400, size: 200 }, // position in px
-  scale: 2, // 2× for print
-  fileName: 'poster.jpg',
-});
-```
-
-<div align="center">
-<img src="docs/poster-example.png" width="400" alt="QR on event poster" />
-</div>
-
-### Branded QR (custom colors for finder patterns)
-
-```js
-import { makeQrSvgString } from 'qr-kit/renderers/svg';
-
+const model = makeQr('https://example.org', { eccLevel: 'M', maxVersion: 12 })
 const svg = makeQrSvgString(model, {
-  fg: '#000',        // data modules
-  fnColor: '#f97316', // finder patterns (3 corners)
-  bg: '#fff',
-});
+  size: 512, quietZoneModules: 4, fg: '#162140', fnColor: '#234be3'
+})
 ```
 
-### Web Worker (no jank on v10-12)
+The encoder returns a flat matrix and a function mask. Each is a `Uint8Array` indexed by `y * model.size + x`. Treat both arrays as read-only. The SVG functions run on a server or in a browser. The package has no required runtime dependencies.
+
+### React
 
 ```jsx
-import { useQrWorker } from 'qr-kit';
+import QRCodeGenerator from 'qr-kit/react'
 
-function MyQr({ url }) {
-  const { model, error, pending } = useQrWorker(url, { maxVersion: 10 });
-  
-  if (pending) return <Spinner />;
-  return <canvas ref={useQrCanvas(model)} />;
+export function Ticket({ url }) {
+  return <QRCodeGenerator value={url} size={320} maxVersion={12}
+    fnColor="#234be3" rounded fallbackToL={false}
+    renderError={error => <p role="alert">{error.message}</p>} />
 }
 ```
 
-**When to use:**
-- `useQrCode` (sync) — fast, zero overhead, v1-6
-- `useQrWorker` (async) — prevents jank on v7-12 or real-time input
+The component forwards a ref to its SVG. React retries at L by default when an M input overflows. Set `fallbackToL={false}` to keep the selected level. Inspect `data-ecc` or subscribe with `onEccFallback`.
 
----
+## Playground
 
-## 🎮 Interactive playground
+<a href="https://yaroslav3991.github.io/qr-kit/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Yaroslav3991/qr-kit/main/docs/playground-dark.webp">
+    <img alt="Style controls, live preview, code sample and scan checks for the original, small and blurred QR code" src="https://raw.githubusercontent.com/Yaroslav3991/qr-kit/main/docs/playground.webp">
+  </picture>
+</a>
 
-Open [`playground/index.html`](playground/index.html) in your browser — no build, no server.
+Use **Compare** to see styles side by side. **Link Builder** keeps URLs within your byte budget. **PDF layout** positions the code on a sheet. To try it without a connection, download the [standalone HTML](https://github.com/Yaroslav3991/qr-kit/releases/download/v3.0.0/qr-kit-3.0.0-playground.html) and open it in your browser.
 
-**Features:**
-- 4 render modes: Basic, Rounded, Branded, Logo
-- Link Builder with real-time byte counting
-- PDF Export with metadata
-- All export formats (SVG, PNG, JPEG)
-- Live code examples
+In the [release tests](https://github.com/Yaroslav3991/qr-kit/blob/main/docs/release-3.0.md), OpenCV read **64 of 64 exported files** across four browsers, four error correction levels and four formats. Check a printed sample with your target devices before a production run.
 
-**Works offline.** Single HTML file, 53 kB.
+## Pick an entry point
 
----
+| Entry point | What it provides |
+| --- | --- |
+| `qr-kit/core` | Encoder, QR capacity, layout, SVG paths and strings, URL helpers |
+| `qr-kit` | Core, Canvas rendering and logo helpers |
+| `qr-kit/logo` | Logo constraints, SVG composition and asynchronous size fitting |
+| `qr-kit/react` | QRCodeGenerator, useQrCode, useQrWorker. Requires React 17 or newer |
+| `qr-kit/browser` | PNG, JPEG, PDF, printable templates and image downloads |
 
-## 🏗️ Architecture
+Every public entry has TypeScript declarations. The worker hook needs a bundler that resolves a module worker URL relative to the hook.
 
-Three layers, zero coupling:
+## How much text fits?
 
-**Layer 1 — Pure computation** (Node, Deno, Workers, browser)
+qr-kit supports UTF-8 byte mode, versions 1–12 and correction levels L, M, Q and H. The encoder defaults to M and maximum version 6. The playground allows version 12.
+
+| Maximum version | L | M | Q | H |
+| --- | ---: | ---: | ---: | ---: |
+| 1 | 17 | 14 | 11 | 7 |
+| 6 | 134 | 106 | 74 | 58 |
+| 12 | 367 | 287 | 203 | 155 |
+
+Values are payload bytes. Higher correction levels leave less room for content. Only an M request can retry at L in React. Q and H never silently downgrade.
+
+Use `qrCapacity({ eccLevel, maxVersion })` and `utf8ByteLen(text)` for the live budget. Overflow throws `QrInputTooLongError` with the actual and maximum byte counts.
+
+## Build a link
+
 ```js
-import { makeQr } from 'qr-kit/qr/qr-core';
-// → { modules: Uint8Array, functionMask: Uint8Array, version, size, eccLevel }
+import { buildQrLink, makeQr, qrCapacity } from 'qr-kit/core'
+
+const options = { eccLevel: 'M', maxVersion: 6 }
+const link = buildQrLink({
+  baseUrl: 'https://example.org/join?lang=en#offer',
+  payload: { id: 42, message: 'Welcome' },
+  qrBudgetBytes: qrCapacity(options),
+  trimKey: 'message', strategy: 'trim', removeProtocol: false
+})
+if (link.error) throw new Error(link.error)
+const model = makeQr(link.qrUrl, options)
 ```
 
-**Layer 2 — Rendering adapters** (return data, no side effects)
+Use `fullUrl` to share the original. The QR link can shorten or remove the named field. Check `trimmed` and `removed` before use. Base64 is readable, so keep sensitive data out of the payload.
+
+## Fit a logo
+
+Choose **Logo** in the playground, then upload a PNG or JPEG. The editor decreases the logo size until jsQR returns the original bytes. Select **Also require ZXing** to require a second reader. Changing the input cancels the previous search. The copied example contains the selected size and image data.
+
+Library users supply the reader. The [working browser recipe](https://github.com/Yaroslav3991/qr-kit/blob/main/examples/verified-logo.js) uses `jsqr`. It renders every candidate, decodes it and compares the bytes. Re-run the check whenever content, colors, dimensions or artwork change.
+
 ```js
-import { makeQrSvgString } from 'qr-kit/renderers/svg';
-import { renderQrToCanvas } from 'qr-kit/renderers/canvas';
+// Copy examples/verified-logo.js into your project first.
+import { verifiedLogo } from './examples/verified-logo.js'
+
+const result = await verifiedLogo('https://example.org', logoDataUrl, signal)
+console.log(result.logoSize, result.attempts, result.coverageFraction)
 ```
 
-**Layer 3 — Browser actions** (downloads, side effects)
+`fitQrLogo` returns the first successful candidate in descending order. It throws `QrLogoFitError` if none qualify. The area limit includes the background padding. A readable sample on screen still needs a phone test on the intended print.
+
+## Check the final file before saving it
+
+The [playground](https://yaroslav3991.github.io/qr-kit/) reopens SVG, PNG and JPEG files and renders the QR region from the completed PDF. It downloads the same Blob only after matching the original bytes. The UI also supports a second reader for logos.
+
+In an application, pass a `verification` option to the browser download helpers or call `verifyQrExport` yourself. The application chooses its decoder. Install the optional decoder for this example with `npm install jsqr`.
+
 ```js
-import { downloadQrPng } from 'qr-kit/utils/raster';
-// Internally calls Layer 2 → triggers download
+import jsQR from 'jsqr'
+import { downloadQrJpeg } from 'qr-kit/browser'
+
+const value = 'https://example.org/qr-kit'
+await downloadQrJpeg({
+  value, eccLevel: 'H', size: 512,
+  verification: {
+    value,
+    decode: ({ data, width, height }) => jsQR(data, width, height)?.binaryData
+  }
+})
 ```
 
-**Design principle:** Functions return data, not perform actions.  
-Every `download*` function has a `build*Bytes` / `build*Blob` primitive.
+A byte mismatch rejects with `QrExportError` and prevents the download. Invalid image data, decoder errors and cancellation also prevent download. A PDF requires a `renderPdf(blob, signal)` callback that renders the page or relevant region into an HTML canvas. See the [PDF.js integration](https://github.com/Yaroslav3991/qr-kit/blob/main/playground/src/pdf-reader.js) and [export pipeline](https://github.com/Yaroslav3991/qr-kit/blob/main/playground/src/export.js). Omit `verification` to keep the existing unverified download behavior. Raw byte builders return their data without downloading.
 
----
+## Examples
 
-## 📊 Bundle size comparison
+- [Server-side SVG](https://github.com/Yaroslav3991/qr-kit/blob/main/examples/server.mjs) writes the SVG to stdout.
+- [React print card](https://github.com/Yaroslav3991/qr-kit/blob/main/examples/PrintCard.jsx) exports a 420 × 600 pt PDF from the current SVG.
+- [Vue 3 image](https://github.com/Yaroslav3991/qr-kit/blob/main/examples/QrImage.vue) uses the same core without React.
+- [Playground sources](https://github.com/Yaroslav3991/qr-kit/tree/main/playground/src/) show browser downloads, simulations and the optional second decoder.
 
-| Library | Size (gzip) | Dependencies | Logo overlay |
-|---------|-------------|--------------|--------------|
-| **qr-kit** | **5.4 kB** | **0** | ✅ |
-| qrcode | 29.8 kB | 4 | ❌ |
-| qr-code-generator | 7.2 kB | 0 | ❌ |
-| node-qrcode | 52.1 kB | 6 | ❌ |
+For PDF layout, specify `page: { width, height }` and `qr: { x, y, size }` in points, measured from the bottom left. There are 72 points per inch. The [playground](https://github.com/Yaroslav3991/qr-kit/blob/main/playground/README.md) supports A4, A5, Letter and custom sheets.
 
-*Core bundle size. Full library with all utilities: 26.7 kB gzip.*
+## Development
 
----
+Use Node 22.15+ and npm. Run `npm ci`, install the test browsers listed in [contributing](https://github.com/Yaroslav3991/qr-kit/blob/main/CONTRIBUTING.md), then run `npm run check`. See [contributing](https://github.com/Yaroslav3991/qr-kit/blob/main/CONTRIBUTING.md) for the individual tests, [architecture](https://github.com/Yaroslav3991/qr-kit/blob/main/DECISIONS.md) for the module boundaries and [changelog](https://github.com/Yaroslav3991/qr-kit/blob/main/CHANGELOG.md) for release history.
 
-## 🧪 Testing
-
-```bash
-npm test        # Run 109 tests
-npm run size    # Bundle size report
-```
-
-**Test coverage:**
-- ✅ 20 unit tests (qr-core, layout, svg, url, link, logo)
-- ✅ 23 logo overlay tests (ECC budget, constraints, rendering)
-- ✅ 8 property-based tests (500-10K random inputs)
-- ✅ 8 golden file tests (regression against known outputs)
-
----
-
-## 📚 API Reference
-
-Full API docs: [`types/index.d.ts`](types/index.d.ts)
-
-**Core:**
-- `makeQr(text, opts)` — Generate QR model
-- `getModule(model, x, y)` — Read module at position
-- `isFunctionModule(model, x, y)` — Check if module is functional
-
-**Renderers:**
-- `makeQrPath(model, opts)` — SVG `<path>` d-attribute
-- `makeQrPathSplit(model, opts)` — Separate data/function paths
-- `makeQrSvgString(model, opts)` — Complete SVG markup
-- `renderQrToCanvas(model, canvas, opts)` — Draw on canvas
-
-**Logo overlay:**
-- `makeQrWithLogoSvg(model, logoDataUrl, opts)` — SVG with logo
-- `getLogoConstraints(model, size, margin)` — Max safe logo size
-- `buildQrWithLogoSvgAsync(model, logoSrc, opts)` — Browser helper
-
-**Exports:**
-- `downloadQrPng(svgEl, opts)` — PNG export
-- `downloadQrJpeg(opts)` — JPEG export (canvas-based)
-- `downloadQrPdf(opts)` — PDF with QR + metadata
-- `downloadQrComposite(opts)` — QR on background image
-
-**Utilities:**
-- `buildQrLink(opts)` — Optimize URL for QR byte budget
-- `sanitizeUrlForQR(url, opts)` — Strip tracking params
-- `utf8ByteLen(str)` — Count UTF-8 bytes
-
----
-
-## 🤝 Contributing
-
-See [`CONTRIBUTING.md`](CONTRIBUTING.md)
-
-**Philosophy:**
-- Zero dependencies, always
-- No build step — ship source as ES modules
-- Browser-only features are opt-in (deep imports)
-- Every function is testable in Node.js
-
----
-
-## 📝 License
-
-MIT © [Yaroslav3991](https://github.com/Yaroslav3991)
-
----
-
-## 🌟 Show your support
-
-If this library saved you time, give it a ⭐ on [GitHub](https://github.com/Yaroslav3991/qr-kit)!
-
-**Built with ❤️ to prove that npm packages don't need dependencies to be powerful.**
-
+[MIT](https://github.com/Yaroslav3991/qr-kit/blob/main/LICENSE)

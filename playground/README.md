@@ -1,69 +1,17 @@
-# QR Code Playground
+# QR playground
 
-Interactive demo showcasing all features of `@your-org/qr-code` library.
+Open [index.html](index.html) directly. Fonts, decoders, PDF.js, styles and code are embedded. The editor works offline. External project and documentation links are optional.
 
-## Features
+- Enter text or open **Link Builder**. The builder shows the full and compact URLs and the UTF-8 size of each. Review any shortened or removed field, then choose **Use in QR**.
+- Choose a style or compare all four. For **Logo**, upload a local PNG or JPEG up to 2 MB. The editor checks decreasing sizes. Select the second decoder to require both jsQR and ZXing.
+- Review the original, reduced and blurred scans. The original scan enables the export button. Every completed file is checked again before download. The smaller simulations are advisory. Always scan a physical proof at its intended size.
+- Choose SVG, PNG, JPEG or PDF. **PDF layout** controls sheet size, QR size, X from the left, Y from the bottom, title and organization. Units are points. The diagram previews placement. The PDF button uses the same validated settings.
+- Copy JavaScript or React code for the current appearance. The logo preview abbreviates the image data. The clipboard includes the entire image. Refit the logo if the content or rendering parameters change.
 
-### Render Modes
-- **Basic** — Standard black & white QR with single `<path>` SVG
-- **Rounded** — Smooth rounded corners on modules (35% radius)
-- **Branded** — Separate colours for data vs function modules (finder patterns)
-- **Logo** — Embedded logo overlay with ECC budget enforcement
+## Development
 
-### Settings
-- **Size** (128-512px) — Output canvas size
-- **Margin** (0-40px) — Quiet zone padding
-- **ECC** (L/M) — Error correction level
-- **maxVersion** (v4-v12) — Maximum QR version allowed
-- **Colours** — Foreground, background, and function module colours
+From the repository root, run `npm ci` and `npm run build`. Edit `src/`, then rebuild. The demo uses the package's own entry points. Run `npm run test:browser` for the interaction tests. To distribute an offline copy, use the generated HTML alone.
 
-### Advanced Features
+The label near the QR refers to rasterization of the displayed SVG. Compression, printer settings, real camera optics, and scanning software may change results. See [the decoding tests](../docs/scan-tests.md).
 
-#### Link Builder
-Interactive demonstration of `buildQrLink()` — optimize URLs for QR codes:
-- **Budget** — Target byte limit for QR URL
-- **Strategy** — trim (shorten), drop (remove), or error (fail)
-- **Trim Key** — Which JSON field to shorten if over budget
-- **Remove Protocol** — Strip https:// to save 8 bytes
-- Real-time byte counting and result preview
-
-#### PDF Export
-Generate A4 PDFs with QR code + title/org/URL:
-- Uses `buildSimplePdf()` inline implementation
-- Zero-dependency PDF generation (no libraries)
-- Downloads directly from browser
-
-### Export Formats
-- **SVG** — Vector format, infinite scaling
-- **PNG** — Raster at 3× scale (768px @ size=256)
-- **JPEG** — Raster with white background, 92% quality
-- **Copy SVG** — Copy source to clipboard
-
-## Usage
-
-1. Open `qr-playground.html` directly in browser (no server needed)
-2. Enter URL or text in the input field
-3. Switch render modes via tabs
-4. Adjust settings with sliders
-5. Try Advanced Features (Link Builder, PDF)
-6. Export in any format
-
-## Technical Details
-
-All QR generation runs **client-side** with inlined library code:
-- `qr-core.js` — QR encoding (minified, ~4.7 kB gzip)
-- `layout.js` — Pixel geometry
-- `renderers/svg.js` — Path generation
-- `utils/link.js` — Link optimization
-- `utils/logo.js` — Logo overlay
-
-Zero external dependencies. Works offline. Fully self-contained single HTML file.
-
-## Design
-
-- Dark theme with dot-grid background
-- DM Sans + DM Mono typefaces (Google Fonts)
-- CSS-only interactions (no React/Vue/Svelte)
-- Responsive: adapts to mobile/tablet viewports
-
-Built with ❤️ to showcase what's possible with modern vanilla JS.
+The PDF reader loads on demand from compressed data in the same HTML file. The QR crop is rendered at 144 dpi, capped at 2048 pixels for oversized sheets. A failed check blocks download. Increase the print size, reduce the content or improve contrast. Explicit Q and H requests keep their chosen level.

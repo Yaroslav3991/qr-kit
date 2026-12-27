@@ -4,44 +4,43 @@ on:
   push:
     branches: [main, master]
   pull_request:
-    branches: [main, master]
+
+permissions:
+  contents: read
 
 jobs:
-  test:
-    name: Tests (Node ${{ matrix.node }})
+  package:
     runs-on: ubuntu-latest
-
     strategy:
       matrix:
-        node: [18, 20, 22]
-
+        node: [22, 24]
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Set up Node.js ${{ matrix.node }}
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node }}
-
-      - name: Run tests
-        run: node tests/run.js
-
-  lint-types:
-    name: TypeScript declaration check
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run test:interop
+      - run: npm run test:consumer
+      - run: npm run size
+  playground:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          node-version: 20
-
-      - name: Install TypeScript and React types
-        run: npm install --no-save typescript @types/react
-
-      - name: Check declarations compile
-        run: npx tsc --strict --noEmit --moduleResolution bundler --module esnext --lib esnext,dom --target esnext types/index.d.ts
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: git diff --exit-code -- playground/index.html
+      - run: npx playwright install --with-deps chrome firefox webkit
+      - run: npm run test:browser
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y poppler-utils
+      - run: python -m pip install opencv-python-headless==4.13.0.92
+      - run: npm run test:files
