@@ -1,0 +1,42 @@
+name: Bug report
+description: Report an unexpected result, a scan failure or an integration problem.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping improve qr-kit. Issues are public. Replace private URLs, logos, tickets and personal data with synthetic examples. A playground link can include the full QR text when you opt in.
+  - type: input
+    id: version
+    attributes:
+      label: Version and entry point
+      placeholder: "qr-kit@3.0.0, qr-kit/core or the hosted playground"
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Smallest reproducible example
+      description: Include a short code sample or steps in the playground. For scan reports include the input, correction level, size, style, quiet zone and export format.
+      placeholder: "Try a sample logo, select Q, export a 256 px PNG, then scan the downloaded file."
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Expected and actual results
+      description: Include exact errors or the scan result. Explain whether the original preview and the saved file behave differently.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Include browser or Node version, OS and bundler as applicable. For print issues add the reader, phone, print dimensions and distance.
+    validations:
+      required: true
+  - type: textarea
+    id: sample
+    attributes:
+      label: Optional sample
+      description: An original file with synthetic data helps reproduce scan results. Resizing a screenshot can change the outcome.

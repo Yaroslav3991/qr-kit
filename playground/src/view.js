@@ -1,5 +1,6 @@
 import { prepare, sample, styles, capacity } from './model.js';
 import { raster, simulate, verify, uri } from './checks.js';
+import { setupShare } from './share.js';
 import { setupTools } from './tools.js';
 import { checkedExport } from './export.js';
 import { downloadBlob } from 'qr-kit/browser';
@@ -11,7 +12,16 @@ const group = (key, value) =>
     .filter((el) => el.tagName === 'BUTTON')
     .forEach((el) => el.setAttribute('aria-pressed', String(el.dataset[key] === value)));
 const settings = ['value', 'size', 'ecc', 'fg', 'accent', 'bg', 'margin'];
-const defaults = Object.fromEntries(settings.map((id) => [id, $(id).value]));
+// Reloading a form can restore user input before the module runs (Firefox).
+const defaults = Object.fromEntries(
+  settings.map((id) => {
+    const el = $(id);
+    const value = el.options
+      ? [...el.options].find((option) => option.defaultSelected).value
+      : el.defaultValue;
+    return [id, value];
+  }),
+);
 for (const opt of $('size').options) {
   opt.value = opt.textContent;
   opt.textContent += ' px';
@@ -171,6 +181,8 @@ function update() {
   $('length').classList.toggle('over', bytes > capacity[ecc]);
   $('quiet').textContent = quiet + ' modules min.';
   $('logoBox').hidden = style !== 'Logo';
+  $('tryLogo').hidden = style === 'Logo' || logo !== initialLogo || uploading;
+  $('clearLogo').hidden = logo === initialLogo && !uploading;
   $('accentField').hidden = !['Duo', 'Logo'].includes(style);
   for (const k of ['fg', 'bg', 'accent']) $(k).nextElementSibling.textContent = $(k).value;
   group('style', style);
@@ -314,11 +326,16 @@ function restoreLogo() {
   $('fileError').textContent = '';
   $('upload').value = '';
 }
+$('tryLogo').onclick = () => {
+  style = 'Logo';
+  update();
+  $('styles').querySelector('[data-style=Logo]').focus({ preventScroll: true });
+};
 $('clearLogo').onclick = () => {
   restoreLogo();
   update();
 };
-$('reset').onclick = () => {
+function resetEditor(preset) {
   restoreLogo();
   style = 'Duo';
   for (const [id, value] of Object.entries(defaults)) $(id).value = value;
@@ -326,7 +343,23 @@ $('reset').onclick = () => {
   $('dual').checked = false;
   tools.reset();
   toggleGallery(false);
+  if (preset) {
+    for (const [id, value] of Object.entries(preset.controls)) $(id).value = value;
+    style = preset.style;
+    $('dual').checked = preset.dual;
+    tools.sync();
+  }
   update();
+}
+$('reset').onclick = () => {
+  if (location.hash.startsWith('#qr=')) {
+    try {
+      history.replaceState(null, '', location.href.split('#')[0]);
+    } catch {
+      location.hash = '';
+    }
+  }
+  resetEditor();
 };
 $('upload').onchange = async () => {
   const id = ++fileId,
@@ -365,21 +398,29 @@ $('upload').onchange = async () => {
     }
   }
 };
-async function copy(text) {
+async function copy(text, dialog = null) {
+  let success = false;
   try {
     await navigator.clipboard.writeText(text);
-    toast('Copied to clipboard');
+    success = true;
   } catch {
     const input = document.createElement('textarea');
     input.value = text;
     input.style.position = 'fixed';
     input.style.inset = '0';
-    document.body.append(input);
+    (dialog ?? document.body).append(input);
     input.select();
-    const success = document.execCommand('copy');
-    input.remove();
+    try {
+      success = document.execCommand('copy');
+    } catch {
+    } finally {
+      input.remove();
+    }
+  }
+  if (!dialog) {
     toast(success ? 'Copied to clipboard' : 'Clipboard unavailable. Select the text manually.');
   }
+  return success;
 }
 $('install').onclick = () => copy('npm install qr-kit@3');
 $('copyCode').onclick = () => {
@@ -393,6 +434,7 @@ async function download(format) {
     version = tools.version;
   const current = () => active === item && version === tools.version;
   const line = $('exportStatus');
+  $('starPrompt').hidden = true;
   line.hidden = false;
   status(line, null, 'Checking the ' + format + ' file…');
   tools.setBusy(true);
@@ -405,6 +447,7 @@ async function download(format) {
       true,
       format + ' verified · ' + (item.dual ? 'jsQR + ZXing' : 'jsQR') + ' matched',
     );
+    $('starPrompt').hidden = false;
     if (format === 'PDF' && !$('pdfPanel').hidden) toast('PDF verified. Download started.');
   } catch (error) {
     if (!current()) return;
@@ -423,4 +466,11 @@ async function download(format) {
     tools.setBusy(false);
   }
 }
-update();
+const loadShared = setupShare({
+  getStyle: () => style,
+  hasUpload: () => logo !== initialLogo,
+  apply: resetEditor,
+  copy,
+  toast,
+});
+if (!loadShared()) update();

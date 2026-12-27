@@ -11,6 +11,7 @@ const sans = font(
 const mono = font(
   "@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2",
 );
+const social = process.argv.includes("--social");
 const qr = makeQr("https://yaroslav3991.github.io/qr-kit/");
 const svg = makeQrSvgString(qr, {
   size: (qr.size + 8) * 8,
@@ -21,7 +22,9 @@ const svg = makeQrSvgString(qr, {
 const browser = await chromium.launch({ channel: "chrome" });
 try {
   const page = await browser.newPage({
-    viewport: { width: 1440, height: 428 },
+    viewport: social
+      ? { width: 1280, height: 640 }
+      : { width: 1440, height: 428 },
   });
   await page.setContent(`<!doctype html>
   <style>
@@ -50,7 +53,21 @@ try {
   </section>
   <aside><i></i><i></i><i></i><i></i>${svg}</aside>`);
   await page.evaluate(() => document.fonts.ready);
-  await page.screenshot({ path: "docs/qr-kit-3.png" });
+  if (social) {
+    await page.addStyleTag({
+      content: `
+      section{top:106px;left:82px}
+      h1{font-size:152px; margin-bottom:34px}
+      p{font-size:39px}
+      aside{left:838px;top:130px;height:328px}
+      aside:after{content:"Scan to try the playground";display:block;font:18px Mono;text-align:center;color:#e0e9ff;position:relative;top:54px}
+      section:after{content:"$ npm install qr-kit";display:block;margin-top:50px;color:#b6caff;font:27px Mono}
+    `,
+    });
+    await page.screenshot({ path: "docs/social-preview.png" });
+  } else {
+    await page.screenshot({ path: "docs/qr-kit-3.png" });
+  }
 } finally {
   await browser.close();
 }

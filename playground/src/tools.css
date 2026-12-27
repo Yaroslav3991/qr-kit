@@ -202,3 +202,126 @@
 #exportStatus[data-pass='false'] {
   color: var(--err);
 }
+
+.stylePicker {
+  position: relative;
+}
+#tryLogo {
+  position: absolute;
+  right: 0;
+  top: -25px;
+  min-height: 28px;
+  gap: 6px;
+  color: var(--accent);
+  font-size: 12px;
+}
+#tryLogo .i {
+  width: 13px;
+  height: 13px;
+  stroke: none;
+}
+#tryLogo:hover,
+#starPrompt a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.previewActions {
+  display: flex;
+  gap: 18px;
+}
+#share {
+  color: var(--accent);
+  gap: 6px;
+}
+#share .i,
+#starPrompt .i {
+  height: 16px;
+  width: 16px;
+}
+#starPrompt {
+  display: flex;
+  align-items: center;
+  gap: 4px 8px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--muted);
+}
+#starPrompt a {
+  gap: 4px;
+  color: var(--accent);
+}
+#shareDialog {
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  max-width: min(460px, 92vw);
+  width: 100%;
+  padding: clamp(16px, 4vw, 26px);
+  box-shadow: 0 20px 70px #0e1a3a30;
+}
+#shareDialog::backdrop {
+  background: #0a112c70;
+}
+#shareDialog p {
+  margin: 12px 0;
+  color: var(--muted);
+  line-height: 1.55;
+}
+#shareDialog .check {
+  margin: 18px 0;
+  min-height: 28px;
+}
+#shareDialog #shareWarning,
+#shareDialog #sampleWarning {
+  color: var(--err);
+  font-size: 13px;
+}
+#shareDialog .closeShare {
+  font-size: 24px;
+  width: 34px;
+  line-height: 1;
+}
+#shareUrl {
+  width: 100%;
+  border: 1px solid var(--line);
+  background: var(--code);
+  padding: 12px;
+  border-radius: 8px;
+  font: 13px var(--mono);
+  margin: 6px 0 18px;
+  cursor: text;
+}
+#copyShare {
+  padding: 0 15px;
+  min-height: 42px;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+#shareResult {
+  color: var(--ok);
+  font-size: 13px;
+}
+@media (max-width: 380px) {
+  .previewActions {
+    gap: 10px;
+  }
+  #compare .i,
+  #share .i,
+  #shareTitle .i {
+    display: none;
+  }
+  #shareTitle {
+    font-size: 17px;
+  }
+  #live {
+    font-size: 17px;
+    gap: 6px;
+  }
+  #tryLogo {
+    min-height: 30px;
+  }
+  #clearLogo {
+    font-size: 11px;
+  }
+}

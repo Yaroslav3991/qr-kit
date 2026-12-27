@@ -1,0 +1,33 @@
+# qr-kit
+
+> QR codes for JavaScript and React. Version 3.0.0 ships ESM and TypeScript declarations. The core has zero required runtime dependencies.
+
+Install with `npm install qr-kit@3`. Import `makeQr` and `makeQrSvgString` from `qr-kit/core` for server or browser SVG. The root adds Canvas and logos. Import the default React component from `qr-kit/react`. For logo fitting use `qr-kit/logo`. File downloads and optional verification live in `qr-kit/browser`.
+
+The encoder uses UTF-8 byte mode, versions 1–12 and error correction L, M, Q or H. It defaults to M and a maximum version of 6 (106 bytes). Pass `qrBudgetBytes: qrCapacity(options)` to `buildQrLink` to match the encoder. The playground verifies finished files automatically. Library users supply a decoder and, for PDF verification, a renderer.
+
+## API and recipes
+
+- [Full reference](https://yaroslav3991.github.io/qr-kit/llms-full.txt) with examples and exact TypeScript declarations for every package export
+- [SVG, React, link budgets, verified PNG and PDF downloads, troubleshooting](https://raw.githubusercontent.com/Yaroslav3991/qr-kit/main/docs/integration.md)
+- [Framework integration instructions](https://raw.githubusercontent.com/Yaroslav3991/qr-kit/main/examples/README.md)
+- [Migration from 2.x](https://raw.githubusercontent.com/Yaroslav3991/qr-kit/main/MIGRATION.md)
+- [Package exports and peer dependencies](https://raw.githubusercontent.com/Yaroslav3991/qr-kit/main/package.json)
+
+## Examples
+
+- [Node.js SVG](https://raw.githubusercontent.com/Yaroslav3991/qr-kit/main/examples/server.mjs)
+- [Next.js App Router server component](https://raw.githubusercontent.com/Yaroslav3991/qr-kit/main/examples/NextQr.tsx)
+- [React print card](https://raw.githubusercontent.com/Yaroslav3991/qr-kit/main/examples/PrintCard.jsx)
+- [Vue 3 image](https://raw.githubusercontent.com/Yaroslav3991/qr-kit/main/examples/QrImage.vue)
+- [Svelte 5 image](https://raw.githubusercontent.com/Yaroslav3991/qr-kit/main/examples/QrCode.svelte)
+- [Logo fitting with jsQR](https://raw.githubusercontent.com/Yaroslav3991/qr-kit/main/examples/verified-logo.js)
+
+## Optional
+
+- [Offline-capable playground](https://yaroslav3991.github.io/qr-kit/)
+- [npm package](https://www.npmjs.com/package/qr-kit)
+- [Source and issue tracker](https://github.com/Yaroslav3991/qr-kit)
+- [Scan tests and limitations](https://raw.githubusercontent.com/Yaroslav3991/qr-kit/main/docs/scan-tests.md)
+- [Architecture](https://raw.githubusercontent.com/Yaroslav3991/qr-kit/main/DECISIONS.md)
+- [MIT license](https://raw.githubusercontent.com/Yaroslav3991/qr-kit/main/LICENSE)

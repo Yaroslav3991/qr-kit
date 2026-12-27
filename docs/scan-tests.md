@@ -14,6 +14,8 @@ In the local 3.0 run all 192 matrices and all 192 byte sequences matched. A seco
 
 ### Logo checks
 
+[Reproduce the 29 px and 28 px comparison](one-pixel/) with original PNGs and a standalone decoder check.
+
 [logos.mjs](../tests/interop/logos.mjs) uses a fixed blue test mark, a 16 px margin, maximum-length ASCII inputs and sizes of 128, 256 and 512 px. It covers versions 1–12 at L, M, Q and H. The default `fitQrLogo` search checks every smaller integer size until the supplied verifier succeeds. A fresh raster of the returned SVG must contain blue artwork and decode correctly.
 
 | Local 3.0 measurement | Result |

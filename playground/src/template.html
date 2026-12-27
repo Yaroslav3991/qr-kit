@@ -9,7 +9,7 @@
 <meta property="og:title" content="qr-kit · QR playground">
 <meta property="og:description" content="Create QR codes, fit a logo and check the exported SVG, PNG, JPEG or PDF. Copy the JavaScript or React code. Everything runs locally in your browser.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://raw.githubusercontent.com/Yaroslav3991/qr-kit/main/docs/qr-kit-3.png">
+<meta property="og:image" content="https://raw.githubusercontent.com/Yaroslav3991/qr-kit/main/docs/social-preview.png">
 <meta property="og:image:alt" content="qr-kit 3.0, with a scannable code for the playground">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20fill%3D%22%23234be3%22%20fill-rule%3D%22evenodd%22%20d%3D%22M0%200H14V14H0ZM4%204V10H10V4ZM18%200H32V14H18ZM22%204V10H28V4ZM0%2018H14V32H0ZM4%2022V28H10V22ZM18%2018H23V23H18ZM27%2018H32V23H27ZM23%2023H27V27H23ZM18%2027H23V32H18ZM27%2027H32V32H27Z%22%2F%3E%3C%2Fsvg%3E">
@@ -29,6 +29,8 @@
  <symbol id="sliders" viewBox="0 0 24 24"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></symbol>
  <symbol id="scan" viewBox="0 0 24 24"><path d="M3 8V4a1 1 0 0 1 1-1h4m8 0h4a1 1 0 0 1 1 1v4m0 8v4a1 1 0 0 1-1 1h-4m-8 0H4a1 1 0 0 1-1-1v-4m0-4h18"/></symbol>
  <symbol id="braces" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></symbol>
+ <symbol id="linkIcon" viewBox="0 0 24 24"><path d="M9 15l6-6M11 6l2-2a5 5 0 0 1 7 7l-3 3m-4 4-2 2a5 5 0 0 1-7-7l3-3"/></symbol>
+ <symbol id="starIcon" viewBox="0 0 24 24"><path d="m12 3 2.8 5.8 6.5 1-4.7 4.5 1.1 6.4-5.7-3-5.7 3 1.1-6.4-4.7-4.5 6.5-1Z"/></symbol>
  <symbol id="compareIcon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/></symbol>
 </svg>
 <header><div class="wrap bar">
@@ -55,7 +57,8 @@
     <div class="pair"><label for="value">URL or text</label><span class="hint" id="length"></span></div>
     <textarea id="value" rows="2" spellcheck="false" placeholder="Enter a link or message" aria-describedby="length error">https://github.com/Yaroslav3991/qr-kit</textarea>
     <p role="alert" id="error" hidden></p>
-    <fieldset><legend>Style</legend>
+    <fieldset class="stylePicker"><legend>Style</legend>
+      <button id="tryLogo" type="button"><svg class="i" aria-hidden="true"><use href="#mark"/></svg>Try a sample logo</button>
       <div id="styles">
         <button data-style="Classic"><img alt="">Classic</button>
         <button data-style="Rounded"><img alt="">Rounded</button>
@@ -64,7 +67,7 @@
       </div>
     </fieldset>
     <div id="logoBox" hidden>
-      <div class="pair"><label for="upload">PNG or JPEG · up to 2 MB</label><button id="clearLogo">Default</button></div>
+      <div class="pair"><label for="upload">PNG or JPEG · up to 2 MB</label><button id="clearLogo" hidden>Use sample logo</button></div>
       <input id="upload" type="file" accept="image/png,image/jpeg"><p role="status" id="fileError"></p>
 <label class="check"><input type="checkbox" id="dual">Also require ZXing for logo fit</label><output id="fitStatus" role="status"></output>
     </div>
@@ -82,7 +85,8 @@
   </section>
   <section class="preview" aria-labelledby="live">
     <div class="pair"><h2 id="live"><svg class="i"><use href="#scan"/></svg>Live preview</h2>
-     <button id="compare" aria-expanded="false" aria-controls="gallery"><svg class="i"><use href="#compareIcon"/></svg>Compare</button>
+     <div class="previewActions"><button id="share" disabled aria-label="Share configuration" title="Share configuration" aria-haspopup="dialog"><svg class="i" aria-hidden="true"><use href="#linkIcon"/></svg>Share</button>
+     <button id="compare" aria-expanded="false" aria-controls="gallery"><svg class="i"><use href="#compareIcon"/></svg>Compare</button></div>
     </div>
     <div class="paper">
       <div class="registration"><i></i><i></i><i></i><i></i><img alt="QR preview" id="qr" hidden></div>
@@ -95,6 +99,7 @@
       </select>
       <button id="download" class="primary" disabled><svg class="i"><use href="#export"/></svg>Download QR</button>
     </div><output id="exportStatus" role="status" hidden></output><small id="pdfWarning" role="alert" hidden></small>
+    <div id="starPrompt" hidden>Useful for your project? <a href="https://github.com/Yaroslav3991/qr-kit" target="_blank" rel="noopener noreferrer"><svg class="i" aria-hidden="true"><use href="#starIcon"/></svg>Star qr-kit on GitHub</a></div>
   </section>
   <section class="integration" aria-labelledby="integrate">
     <h2 id="integrate"><svg class="i"><use href="#braces"/></svg>Use in your app</h2>
@@ -125,6 +130,18 @@
 <footer class="wrap"><a href="https://www.npmjs.com/package/qr-kit" target="_blank" rel="noopener noreferrer">qr-kit on npm <svg class="i"><use href="#arrow"/></svg></a>
  <details><summary>Open source licenses</summary><pre><!-- notices --></pre></details>
 </footer>
+<dialog id="shareDialog" aria-labelledby="shareTitle" aria-describedby="shareHint">
+  <form method="dialog">
+    <div class="pair"><h2 id="shareTitle"><svg class="i" aria-hidden="true"><use href="#linkIcon"/></svg>Share configuration</h2><button aria-label="Close sharing" class="closeShare" autofocus>×</button></div>
+    <p id="shareHint">Share the design and export settings with sample text. Uploaded images, PDF labels and Link Builder drafts stay private.</p>
+    <p id="sampleWarning" hidden>Your uploaded logo will be replaced with the sample logo.</p>
+    <label class="check"><input type="checkbox" id="includeText" aria-describedby="shareWarning">Include my QR text or URL</label>
+    <p id="shareWarning" hidden>Anyone with this link can read your QR content, including any data in the URL.</p>
+    <label for="shareUrl">Playground link</label>
+    <input id="shareUrl" readonly type="text" spellcheck="false" />
+    <div class="pair"><span role="status" id="shareResult"></span><button type="button" id="copyShare" class="primary"><svg class="i" aria-hidden="true"><use href="#copy"/></svg>Copy link</button></div>
+  </form>
+</dialog>
 <div id="toast" role="status" hidden></div>
 <script type="application/octet-stream" id="pdfReader"><!-- pdf-reader --></script>
 <script type="application/octet-stream" id="pdfWorker"><!-- pdf-worker --></script>

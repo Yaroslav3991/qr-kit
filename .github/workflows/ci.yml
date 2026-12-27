@@ -25,6 +25,17 @@ jobs:
       - run: npm run test:interop
       - run: npm run test:consumer
       - run: npm run size
+  examples:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: tests/examples/package-lock.json
+      - run: npm ci --prefix tests/examples --ignore-scripts
+      - run: npm test --prefix tests/examples
   playground:
     runs-on: ubuntu-latest
     steps:
@@ -34,6 +45,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: node scripts/llms.mjs --check
+      - run: node docs/one-pixel/verify.cjs
       - run: npm run build
       - run: git diff --exit-code -- playground/index.html
       - run: npx playwright install --with-deps chrome firefox webkit

@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="https://yaroslav3991.github.io/qr-kit/"><strong>Open the playground</strong></a> &nbsp;·&nbsp;
-  <a href="https://github.com/Yaroslav3991/qr-kit/releases/download/v3.0.0/qr-kit-3.0.0-playground.html">Download offline</a> &nbsp;·&nbsp;
+  <a href="https://github.com/Yaroslav3991/qr-kit/releases/download/v3.0.0/qr-kit-3.0.0-playground.html">Offline v3.0.0</a> &nbsp;·&nbsp;
   <a href="https://github.com/Yaroslav3991/qr-kit/blob/main/MIGRATION.md">Upgrade from 2.x</a> &nbsp;·&nbsp;
   <a href="https://github.com/Yaroslav3991/qr-kit/blob/main/docs/scan-tests.md">Scan tests</a>
 </p>
@@ -13,9 +13,9 @@
 [![CI](https://github.com/Yaroslav3991/qr-kit/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Yaroslav3991/qr-kit/actions/workflows/ci.yml)
 [![MIT license](https://img.shields.io/badge/license-MIT-35405c)](https://github.com/Yaroslav3991/qr-kit/blob/main/LICENSE)
 
-Generate an SVG on the server, render a QR code in React or put one on a print-ready PDF. The core has **zero runtime dependencies** and ships with TypeScript declarations. React and scan engines are optional.
+**Generate a QR code in JavaScript or React. Check the exported file before printing.** The core runs on the server and in the browser with zero runtime dependencies. TypeScript declarations are included. React and scan engines are optional.
 
-Try the [playground](https://yaroslav3991.github.io/qr-kit/) with your own link and logo. It finds a logo size that scans, reopens the actual export and checks its bytes against your input before downloading. Copy the JavaScript or React code to use the same design in your app. Everything runs in your browser.
+[Try a sample logo with two readers](https://yaroslav3991.github.io/qr-kit/#qr=1&style=Logo&size=512&ecc=H&fg=%23162140&accent=%23234be3&bg=%23ffffff&margin=4&format=PNG&dual=1) or use your own. The playground fits the logo, reopens the finished SVG, PNG, JPEG or PDF and checks the decoded bytes before download. Everything runs locally. In your app, [opt into verification](https://github.com/Yaroslav3991/qr-kit/blob/main/docs/integration.md#fit-a-logo-and-verify-a-png) with your preferred decoder.
 
 ## Quick start
 
@@ -23,20 +23,28 @@ Try the [playground](https://yaroslav3991.github.io/qr-kit/) with your own link 
 npm install qr-kit@3
 ```
 
-You can also install the [3.0.0 tarball](https://github.com/Yaroslav3991/qr-kit/releases/download/v3.0.0/qr-kit-3.0.0.tgz) with npm. **Upgrading from 2.x?** Import the component and hooks from `qr-kit/react`. See the [migration guide](https://github.com/Yaroslav3991/qr-kit/blob/main/MIGRATION.md) for changes to spacing, masks and PDF placement.
+**Upgrading from 2.x?** Import the component and hooks from `qr-kit/react`. See the [migration guide](https://github.com/Yaroslav3991/qr-kit/blob/main/MIGRATION.md) for changes to spacing, masks and PDF placement.
 
 ### JavaScript
 
 ```js
 import { makeQr, makeQrSvgString } from 'qr-kit/core'
 
+const svg = makeQrSvgString(makeQr('https://example.org'))
+```
+
+For custom colors, output size and capacity, use the same imports.
+
+```js
 const model = makeQr('https://example.org', { eccLevel: 'M', maxVersion: 12 })
-const svg = makeQrSvgString(model, {
+const customSvg = makeQrSvgString(model, {
   size: 512, quietZoneModules: 4, fg: '#162140', fnColor: '#234be3'
 })
 ```
 
 The encoder returns a flat matrix and a function mask. Each is a `Uint8Array` indexed by `y * model.size + x`. Treat both arrays as read-only. The SVG functions run on a server or in a browser. The package has no required runtime dependencies.
+
+[Node.js, Next.js, React, Vue and Svelte examples](https://github.com/Yaroslav3991/qr-kit/tree/main/examples) · [Recipes and troubleshooting](https://github.com/Yaroslav3991/qr-kit/blob/main/docs/integration.md)
 
 ### React
 
@@ -61,9 +69,11 @@ The component forwards a ref to its SVG. React retries at L by default when an M
   </picture>
 </a>
 
-Use **Compare** to see styles side by side. **Link Builder** keeps URLs within your byte budget. **PDF layout** positions the code on a sheet. To try it without a connection, download the [standalone HTML](https://github.com/Yaroslav3991/qr-kit/releases/download/v3.0.0/qr-kit-3.0.0-playground.html) and open it in your browser.
+Select **Try a sample logo** to fit a built-in design. Use **Compare** to see styles side by side. **Share** creates a design link. QR text is opt-in and the link is readable by its recipients. Uploaded images, Link Builder drafts and PDF labels stay out of the link. **Link Builder** keeps URLs within your byte budget. **PDF layout** positions the code on a sheet. For the original 3.0.0 release without the newer sharing controls, download the [offline HTML](https://github.com/Yaroslav3991/qr-kit/releases/download/v3.0.0/qr-kit-3.0.0-playground.html) and open it in your browser.
 
 In the [release tests](https://github.com/Yaroslav3991/qr-kit/blob/main/docs/release-3.0.md), OpenCV read **64 of 64 exported files** across four browsers, four error correction levels and four formats. Check a printed sample with your target devices before a production run.
+
+**Can one pixel change the result?** On two 256 × 256 PNGs, jsQR read both designs and ZXing JS read only the one with a 28 px logo. [Download the originals and reproduce the test](https://github.com/Yaroslav3991/qr-kit/tree/main/docs/one-pixel).
 
 ## Pick an entry point
 
@@ -92,6 +102,8 @@ Values are payload bytes. Higher correction levels leave less room for content. 
 Use `qrCapacity({ eccLevel, maxVersion })` and `utf8ByteLen(text)` for the live budget. Overflow throws `QrInputTooLongError` with the actual and maximum byte counts.
 
 ## Build a link
+
+Pass the same options to `qrCapacity` and `makeQr`. The link helper defaults to 134 bytes (version 6, L) and the encoder to 106 bytes (version 6, M). Sharing the budget avoids a link that fits one limit but exceeds the other.
 
 ```js
 import { buildQrLink, makeQr, qrCapacity } from 'qr-kit/core'
@@ -149,14 +161,24 @@ A byte mismatch rejects with `QrExportError` and prevents the download. Invalid 
 
 ## Examples
 
+[Setup and usage for every framework](https://github.com/Yaroslav3991/qr-kit/tree/main/examples) · [Verify a PNG with a logo](https://github.com/Yaroslav3991/qr-kit/blob/main/docs/integration.md#fit-a-logo-and-verify-a-png) · [Verify a PDF](https://github.com/Yaroslav3991/qr-kit/blob/main/docs/integration.md#verify-a-finished-pdf)
+
 - [Server-side SVG](https://github.com/Yaroslav3991/qr-kit/blob/main/examples/server.mjs) writes the SVG to stdout.
 - [React print card](https://github.com/Yaroslav3991/qr-kit/blob/main/examples/PrintCard.jsx) exports a 420 × 600 pt PDF from the current SVG.
+- [Next.js App Router](https://github.com/Yaroslav3991/qr-kit/blob/main/examples/NextQr.tsx) renders inline SVG in a Server Component.
+- [Svelte 5 image](https://github.com/Yaroslav3991/qr-kit/blob/main/examples/QrCode.svelte) updates when the input changes.
 - [Vue 3 image](https://github.com/Yaroslav3991/qr-kit/blob/main/examples/QrImage.vue) uses the same core without React.
 - [Playground sources](https://github.com/Yaroslav3991/qr-kit/tree/main/playground/src/) show browser downloads, simulations and the optional second decoder.
 
 For PDF layout, specify `page: { width, height }` and `qr: { x, y, size }` in points, measured from the bottom left. There are 72 points per inch. The [playground](https://github.com/Yaroslav3991/qr-kit/blob/main/playground/README.md) supports A4, A5, Letter and custom sheets.
 
+## Documentation for coding assistants
+
+Use [llms.txt](https://yaroslav3991.github.io/qr-kit/llms.txt) for a short index or [llms-full.txt](https://yaroslav3991.github.io/qr-kit/llms-full.txt) for recipes, source examples and the TypeScript signatures of all 17 import paths. Both files are generated from this repository and checked in CI.
+
 ## Development
+
+[Find a good first issue](https://github.com/Yaroslav3991/qr-kit/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) or [report a problem](https://github.com/Yaroslav3991/qr-kit/issues/new/choose). For scanner differences, attach the original file with a synthetic URL and name the device or reader.
 
 Use Node 22.15+ and npm. Run `npm ci`, install the test browsers listed in [contributing](https://github.com/Yaroslav3991/qr-kit/blob/main/CONTRIBUTING.md), then run `npm run check`. See [contributing](https://github.com/Yaroslav3991/qr-kit/blob/main/CONTRIBUTING.md) for the individual tests, [architecture](https://github.com/Yaroslav3991/qr-kit/blob/main/DECISIONS.md) for the module boundaries and [changelog](https://github.com/Yaroslav3991/qr-kit/blob/main/CHANGELOG.md) for release history.
 

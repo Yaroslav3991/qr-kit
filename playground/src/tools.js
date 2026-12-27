@@ -4,7 +4,7 @@ import { uri } from './checks.js';
 
 const $ = (id) => document.getElementById(id);
 const val = (id) => $(id).valueAsNumber;
-const presets = { A4: [595.276, 841.89], A5: [419.528, 595.276], Letter: [612, 792] };
+export const presets = { A4: [595.276, 841.89], A5: [419.528, 595.276], Letter: [612, 792] };
 const svgNode = (name, attrs) => {
   const node = document.createElementNS('http://www.w3.org/2000/svg', name);
   for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
@@ -98,7 +98,7 @@ export function setupTools({ copy, apply, download }) {
     busy = false;
   function invalidateFile() {
     version++;
-    $('exportStatus').hidden = true;
+    $('exportStatus').hidden = $('starPrompt').hidden = true;
   }
   function open(name) {
     for (const id of ['link', 'pdf']) {
@@ -137,6 +137,7 @@ export function setupTools({ copy, apply, download }) {
     $('pdfWarning').hidden = !isPDF || !!pdf;
     $('pdfWarning').textContent = pdf ? '' : 'Check PDF layout. ' + status.textContent;
     $('savePdf').disabled = busy || !ready || !pdf;
+    $('share').disabled = busy || !ready || (isPDF && (!pdf || !$('pdfPanel').checkValidity()));
     $('download').disabled = busy || !ready || (isPDF && !pdf);
   }
   function center() {
@@ -187,6 +188,10 @@ export function setupTools({ copy, apply, download }) {
   };
   updateLink();
   return {
+    sync() {
+      updateLink();
+      if ($('format').value === 'PDF') open('pdf');
+    },
     setBusy(pending) {
       busy = pending;
       refresh();
@@ -205,6 +210,7 @@ export function setupTools({ copy, apply, download }) {
       updateLink();
     },
     setPreview(next, ok = false) {
+      if (!next) $('starPrompt').hidden = true;
       item = next;
       ready = ok;
       refresh();

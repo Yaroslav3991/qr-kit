@@ -16,6 +16,12 @@ Install the Playwright engines with `npx playwright install firefox webkit`. Chr
 
 Run `npm run test:files` after the full browser suite to recheck downloaded artifacts independently. It requires Python with OpenCV and a working `pdftoppm` from Poppler. On Linux CI this runs after Chrome, Firefox and WebKit. On Windows it includes Edge. Artifacts are stored in `dist/<project>/`.
 
+## Documentation and framework examples
+
+Run `node scripts/llms.mjs` after updating declarations, integration recipes, package exports or examples. Commit both generated text files. Use `node scripts/llms.mjs --check` to detect stale output and `node docs/one-pixel/verify.cjs` to check the scanner comparison.
+
+Run `npm ci --prefix tests/examples --ignore-scripts` and `npm test --prefix tests/examples` to compile the framework samples against the published package in isolation. This also builds a small Next.js project. The example dependencies stay out of the library.
+
 ## Changes
 
 1. Reproduce the issue on a small, non-sensitive input and add a test. Include the QR version, correction level, output size and reader when relevant.

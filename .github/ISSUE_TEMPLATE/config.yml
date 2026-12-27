@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Integration recipes and troubleshooting
+    url: https://github.com/Yaroslav3991/qr-kit/blob/main/docs/integration.md
+    about: Check imports, capacity, scan failures, PDF verification and common errors.
+  - name: QR playground
+    url: https://yaroslav3991.github.io/qr-kit/
+    about: Reproduce the result in your browser with a sample logo and a local scan.
