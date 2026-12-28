@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   buildQrLink,
+  QrInputTooLongError,
   makeQr,
   makeQrSvgString,
   qrCapacity,
@@ -28,6 +29,38 @@ test('byte capacity agrees with the encoder across all 48 settings', () => {
       );
     }
   assert.equal(qrCapacity(), 106);
+});
+test('Link Builder and encoder agree when the encoder byte budget is passed explicitly', () => {
+  const data = { baseUrl: 'https://example.org', payload: { message: 'x'.repeat(58) } };
+  const options = { eccLevel: 'M', maxVersion: 6 };
+  const budget = qrCapacity(options);
+  const defaults = buildQrLink(data);
+  assert.equal(budget, 106);
+  assert.equal(Buffer.byteLength(defaults.qrUrl, 'utf8'), 114);
+  assert.equal(defaults.trimmed, false);
+  assert.throws(() => makeQr(defaults.qrUrl), {
+    name: 'QrInputTooLongError',
+    byteLength: 114,
+    maxBytes: budget,
+    maxVersion: options.maxVersion,
+    eccLevel: options.eccLevel,
+  });
+  assert.throws(() => makeQr(defaults.qrUrl, options), QrInputTooLongError);
+
+  const result = buildQrLink({
+    ...data,
+    qrBudgetBytes: budget,
+    trimKey: 'message',
+    strategy: 'trim',
+  });
+  assert.equal(result.trimmed, true);
+  assert.equal(result.removed, false);
+  assert.equal(result.fullUrl, defaults.fullUrl);
+  assert.equal(Buffer.byteLength(result.qrUrl, 'utf8'), budget);
+  const qr = makeQr(result.qrUrl, options);
+  assert.equal(qr.version, options.maxVersion);
+  assert.equal(qr.eccLevel, options.eccLevel);
+  assert.equal(qr.size, 41);
 });
 test('quiet zone is in whole modules and rejects clipping', () => {
   for (const side of [21, 29, 65])
