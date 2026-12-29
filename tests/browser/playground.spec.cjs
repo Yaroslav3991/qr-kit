@@ -57,6 +57,36 @@ test('two themes, desktop, style comparison and narrow layouts', async ({ page }
       });
   }
 });
+test('Escape closes only the focused comparison and returns to Compare', async ({ page }) => {
+  const compare = page.locator('#compare');
+  const gallery = page.locator('#gallery');
+  const style = page.locator('#styles [data-style=Rounded]');
+  await style.click();
+  await page.locator('#value').fill('Compare test');
+  await page.locator('#fg').fill('#112233');
+  await matched(page);
+  const colors = () =>
+    page.locator('#fg, #accent, #bg').evaluateAll((els) => els.map((e) => e.value));
+  const before = await colors();
+
+  await compare.press('Enter');
+  await expect(page.locator('#closeGallery')).toBeFocused();
+  await page.locator('#share').click();
+  await expect(page.locator('#shareDialog')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#shareDialog')).toBeHidden();
+  await expect(page.locator('#share')).toBeFocused();
+  await expect(gallery).toBeVisible();
+  await expect(compare).toHaveAttribute('aria-expanded', 'true');
+
+  await page.locator('#variations button').first().press('Escape');
+  await expect(gallery).toBeHidden();
+  await expect(compare).toBeFocused();
+  await expect(compare).toHaveAttribute('aria-expanded', 'false');
+  await expect(style).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#value')).toHaveValue('Compare test');
+  expect(await colors()).toEqual(before);
+});
 test('code samples for all styles reproduce the displayed SVG', async ({ page }) => {
   for (const style of ['Duo', 'Rounded', 'Classic', 'Logo']) {
     await page.locator('#styles [data-style=' + style + ']').click();
