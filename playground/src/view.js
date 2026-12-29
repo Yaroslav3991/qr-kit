@@ -317,6 +317,9 @@ $('closeGallery').onclick = () => {
   toggleGallery(false);
   $('compare').focus();
 };
+$('gallery').onkeydown = (event) => {
+  if (event.key === 'Escape') $('closeGallery').click();
+};
 for (const id of settings) $(id).addEventListener('input', update);
 $('dual').oninput = update;
 function restoreLogo() {
