@@ -1,7 +1,7 @@
 const { test, expect } = require('@playwright/test');
 const { pathToFileURL } = require('node:url');
 const { resolve } = require('node:path');
-const { readFileSync } = require('node:fs');
+const { readFileSync, statSync } = require('node:fs');
 const { buildSync } = require('esbuild');
 const href = pathToFileURL(resolve('playground/index.html')).href;
 const api = buildSync({
@@ -32,15 +32,16 @@ for (const [ecc, capacity] of Object.entries({ L: 367, M: 287, Q: 203, H: 155 })
     await expect(page.locator('#download')).toBeEnabled();
     for (const fmt of ['SVG', 'PNG', 'JPEG', 'PDF']) {
       await page.selectOption('#format', fmt);
+      await expect(page.locator('#exportStatus')).toBeEmpty();
       if (fmt === 'PDF' && ecc === 'Q') await page.fill('#pdfX', '0.0000001');
       const event = page.waitForEvent('download');
       await page.click('#download');
-      await expect(page.locator('#exportStatus')).toHaveText(fmt + ' verified · jsQR matched', {
-        timeout: 9000,
-      });
       const download = await event;
       const file = resolve('dist', info.project.name, ecc + '.' + fmt.toLowerCase());
       await download.saveAs(file);
+      await expect(page.locator('#exportStatus')).toHaveText(
+        fmt + ' verified · jsQR matched · ' + statSync(file).size + ' B',
+      );
       if (fmt === 'PDF' && ecc === 'Q')
         expect(readFileSync(file).toString('latin1')).toContain('220 0 0 220 0 310.945 cm /ImQR');
     }
@@ -52,6 +53,24 @@ for (const [ecc, capacity] of Object.entries({ L: 367, M: 287, Q: 203, H: 155 })
     }
   });
 }
+test('file size fits beside both readers and clears on edit and reset', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 720 });
+  await page.click('#styles [data-style=Logo]');
+  await page.check('#dual');
+  await page.selectOption('#format', 'PNG');
+  const status = page.locator('#exportStatus');
+  for (const reset of [false, true]) {
+    const event = page.waitForEvent('download');
+    await page.click('#download');
+    await event;
+    await expect(status).toBeVisible();
+    await expect(status).toHaveText(/^PNG verified · jsQR \+ ZXing matched · \d+\sB$/);
+    expect(await page.evaluate(() => document.body.scrollWidth)).toBeLessThanOrEqual(320);
+    if (reset) await page.click('#reset');
+    else await page.fill('#value', 'second QR');
+    await expect(status).toBeEmpty();
+  }
+});
 test('valid PNG with a different payload is blocked and a retry succeeds', async ({ page }) => {
   const downloads = [];
   page.on('download', (d) => downloads.push(d));
@@ -84,11 +103,14 @@ test('unreadable print size blocks download, corrected size allows it', async ({
   await page.fill('#pdfSize', '5');
   await page.click('#savePdf');
   await expect(page.locator('#exportStatus')).toContainText('PDF verification failed');
+  await expect(page.locator('#exportStatus')).not.toContainText(/\d+\sB/);
   expect(downloads).toHaveLength(0);
   await page.fill('#pdfSize', '230');
   await page.click('#savePdf');
   await expect(page.locator('#exportStatus')).toContainText('PDF verified');
   await expect.poll(() => downloads.length).toBe(1);
+  await page.fill('#pdfSize', '200');
+  await expect(page.locator('#exportStatus')).toBeEmpty();
 });
 test('opening layout during delayed export does not unlock downloads or send stale data', async ({
   page,

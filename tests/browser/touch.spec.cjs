@@ -17,7 +17,7 @@ test('touch controls, H logo and a verified JPEG at phone width', async ({ page 
   await page.selectOption('#format', 'JPEG');
   const pending = page.waitForEvent('download');
   await page.locator('#download').tap();
-  await expect(page.locator('#exportStatus')).toHaveText('JPEG verified · jsQR matched');
+  await expect(page.locator('#exportStatus')).toHaveText(/^JPEG verified · jsQR matched · \d+\sB$/);
   await (await pending).saveAs('dist/' + info.project.name + '/touch.jpeg');
   expect(await page.evaluate(() => document.body.scrollWidth)).toBeLessThanOrEqual(390);
   await page.screenshot({ path: 'dist/' + info.project.name + '/touch.png', fullPage: true });

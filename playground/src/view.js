@@ -147,7 +147,6 @@ function toggleGallery(open) {
 }
 
 function invalidate() {
-  $('exportStatus').hidden = true;
   ++revision;
   ++galleryId;
   controller?.abort();
@@ -442,11 +441,8 @@ async function download(format) {
     const file = await checkedExport(item, format, tools.options, controller.signal);
     if (!current()) return;
     downloadBlob(file, 'qr-' + style.toLowerCase() + '.' + format.toLowerCase());
-    status(
-      line,
-      true,
-      format + ' verified · ' + (item.dual ? 'jsQR + ZXing' : 'jsQR') + ' matched',
-    );
+    const readers = item.dual ? 'jsQR + ZXing' : 'jsQR';
+    status(line, true, `${format} verified · ${readers} matched · ${file.size}\u00a0B`);
     $('starPrompt').hidden = false;
     if (format === 'PDF' && !$('pdfPanel').hidden) toast('PDF verified. Download started.');
   } catch (error) {
