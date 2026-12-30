@@ -98,6 +98,7 @@ export function setupTools({ copy, apply, download }) {
     busy = false;
   function invalidateFile() {
     version++;
+    $('exportStatus').textContent = '';
     $('exportStatus').hidden = $('starPrompt').hidden = true;
   }
   function open(name) {
@@ -210,7 +211,7 @@ export function setupTools({ copy, apply, download }) {
       updateLink();
     },
     setPreview(next, ok = false) {
-      if (!next) $('starPrompt').hidden = true;
+      if (!next) invalidateFile();
       item = next;
       ready = ok;
       refresh();
